@@ -13,7 +13,7 @@ Basic functionality of the solution is handled by standard widely used server - 
 
 The rest of the MQ System is expandable. Of course every crashed part means problem, because you lack it's functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you can't work with devices of that module, but you may use other devices without problem.
 
-# MQTT Message
+# MQTT Message - Topics
 There are two basic branches for communication:
 * "status/#" - for sensors reporting data
 * "set/#" - for sensors to set data
