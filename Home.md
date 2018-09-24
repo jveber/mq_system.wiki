@@ -17,6 +17,7 @@ The rest of the MQ System is expandable. Of course every crashed part means prob
 There are two basic branches for communication:
 * "status/#" - for sensors reporting data
 * "set/#" - for sensors to set data
+
 There are also additional branches for some special purposes:
 * "app/#" - for special application functions (reserved for inter-module communication) with one reserved exception below.
 * "app/log/message" - special type of inter-module logging.
