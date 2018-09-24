@@ -12,3 +12,11 @@ TODO Visio
 Basic functionality of the solution is handled by standard widely used server - MQTT broker. You may choose what broker you want to use - I use Mosquitto. Of course non-working MQTT broker is a big problem, because inter-module communication is not provided thus most of the modules are not able to fulfill it's purpose. So it's necessary to pick stable MQTT broker.  
 
 The rest of the MQ System is expandable. Of course every crashed part means problem, because you lack it's functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you can't work with devices of that module, but you may use other devices without problem.
+
+# MQTT Message
+There are two basic branches for communication:
+* "status/#" - for sensors reporting data
+* "set/#" - for sensors to set data
+There are also additional branches for some special purposes:
+* "app/#" - for special application functions (reserved for inter-module communication) with one reserved exception below.
+* "app/log/message" - special type of inter-module logging.
