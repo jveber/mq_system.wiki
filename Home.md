@@ -1,8 +1,14 @@
 # Basic description
-Mq_system is a home automation system based on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single application but a set of applications.
+Mq_system is a home automation system based on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single application but a set of applications (modules).
 # The Goal
 At a time when I was thinking about / choosing an open source home automation system I came across and tried some existing solutions. Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was either very difficult, or it affected the rest of the functional solution by crash or stall.
 
 I lacked a solution that would be very simple, scalable, extensible and stable. That's why I have designed & developed the MQ System.
 
+# Scheme
+TODO Visio
 
+#Basic Design 
+Basic functionality of the solution is handled by standard widely used server - MQTT broker. You may choose what broker you want to use - I use Mosquitto. Of course non-working MQTT broker is a big problem, because inter-module communication is not provided thus most of the modules are not able to fulfill it's purpose. So it's necessary to pick stable MQTT broker.  
+
+The rest of the MQ System is expandable. Of course every crashed part means problem, because you lack it's functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you can't work with devices of that module, but you may use other devices without problem.
