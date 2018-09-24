@@ -13,11 +13,18 @@ Basic functionality of the solution is handled by standard widely used server - 
 
 The rest of the MQ System is expandable. Of course every crashed part means problem, because you lack it's functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you can't work with devices of that module, but you may use other devices without problem.
 
-# MQTT Message - Topics
+# MQTT Message - Topic
 There are two basic branches for communication:
 * "status/#" - for sensors reporting data
 * "set/#" - for sensors to set data
 
+The content of "#" is the name of the sensor - for example "home/kitchen/powerplug" topic in MQTT is used to report value of this sensor.
+this sensor is reported in MQTT like "status/home/kitchen/powerplug" and if you want to write some data to this sensor the module use "set/home/kitchen/powerplug". 
+
 There are also additional branches for some special purposes:
 * "app/#" - for special application functions (reserved for inter-module communication) with one reserved exception below.
 * "app/log/message" - special type of inter-module logging.
+
+
+# MQTT Message - Content
+Status & Set messages are same. 
