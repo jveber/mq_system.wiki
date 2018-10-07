@@ -1,10 +1,22 @@
 # Basic description
-Mq_system is a home automation system based on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single application but a set of applications (modules).
+Mq_system is a home automation system based on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single application but a set of applications (modules or servers if you want).
+
 # The Goal
 At a time when I was thinking about / choosing an open source home automation system I came across and tried some existing solutions. Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was either very difficult, or it affected the rest of the functional solution by crash or stall.
 
 I lacked a solution that would be very simple, scalable, extensible and stable. That's why I have designed & developed the MQ System.
 
+MQ system is supposed to be:
+* simple,
+* extensible,
+* universal,
+* stable,
+* fast.
+
+The mq system is composed of small narrowly focused programs that does only small fraction of fuctionality as best as it can. The approach is similar to the basic idea of unix programs/tools.
+
+This means for contributing developers an advantage because they do not need to build additional part of complex system, that is ruled by another developer who sets the rules for coding and also sometimes forgets to metion some :). They simply can develop their code their way (in their language and comletly separately from the rest of the system. They just need to follow some basic rules to make it all working together. There is also minimal chance of affecting the rest of the system by unstable driver.
+  
 # Scheme
 ![Basic system scheme](https://github.com/jveber/mq_system/blob/master/mq_system_diagram.png)
 
