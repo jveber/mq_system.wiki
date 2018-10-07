@@ -6,7 +6,7 @@ At a time when I was thinking about / choosing an open source home automation sy
 I lacked a solution that would be very simple, scalable, extensible and stable. That's why I have designed & developed the MQ System.
 
 # Scheme
-TODO Visio
+![Basic system scheme](https://github.com/jveber/mq_system/blob/master/mq_system_diagram.svgz?raw=true)
 
 # Basic Design 
 Basic functionality of the solution is handled by standard widely used server - MQTT broker. You may choose what broker you want to use - I use Mosquitto. Of course non-working MQTT broker is a big problem, because inter-module communication is not provided thus most of the modules are not able to fulfill it's purpose. So it's necessary to pick stable MQTT broker.  
