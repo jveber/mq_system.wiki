@@ -2,7 +2,7 @@
 Mq_system is a home automation system based on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single application but a set of applications (modules or servers if you want).
 
 # The Goal
-I own little Raspberry Pi and also a lot of different devices connected to this piece of hardware. Of course there are a lot of home automation solutions using one "system" that handle everything but using such systems limit you (not all sensors are available) and also mostly sensors and controller are really expensive together. So I got lot of different sensors based on heterogenous communication systems. But I needed to make this all working together...
+I own little Raspberry Pi and also a lot of different devices connected to this piece of hardware. Of course there are a lot of home automation solutions using one "system" that handle everything but using such systems limit you (not all sensors are available) and also mostly sensors and controller are really expensive together. So I got lot of different sensors using heterogenous communication systems. But I need to make this all working together...
 
 At a time when I was thinking about / choosing an open source home automation system I came across and tried some existing solutions (Domticz, HomeAssistant and some other). Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was either very difficult, and/or it affected the rest of the functional solution by crash or stall.
 
@@ -28,11 +28,15 @@ Basic functionality of the solution is handled by standard widely used server - 
 The rest of the MQ System is expandable. Of course every crashed part means problem, because you lack it's functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you can't work with devices of that module, but you may use other devices without problem.
 
 # Target audience
-MQ_System is not for everyone. It is highly configurable but the complexity and lack of working installer scripts makes the system kind of hard to even install. As I mentined above it is not one program that you just execute and you see everything working.
+MQ_System is not for everyone. 
+
+First of all if you are using one type of sensors for example Z-Wave, you shoud use some specialized system for this kind of sensors and you do not need something like this. MQ System is for people who got more sensor systems and they need to make them all work together.
+
+It is highly configurable but the overall complexity and lack of working installer scripts makes the system kind of hard to install and configure. As I mentined above it is not one program that you just execute and you see everything working.
 
 So the target adience is not (yet) BFU that install some software and just see everything working or click something in graphic interface to see everything working... 
 
-Right now it is ready for skilled ideally Unix user who knows at least how to write something into comfiguration files and who is willing to spend sime time resolving issues: looking into wiki here, into system documentation and maybe even looking into code sometimes.
+Right now it is ready for skilled ideally Unix/Linux user who knows at least how to write something into comfiguration files and who is willing to spend sime time resolving issues: looking into wiki here, into system documentation and maybe even looking into code sometimes.
 
 
 
