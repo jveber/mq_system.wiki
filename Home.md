@@ -17,7 +17,7 @@ MQ System is supposed to be:
 
 The MQ System is composed of small narrowly focused programs that does only small fraction of fuctionality as best as it can. The approach is similar to the basic idea of unix programs/tools.
 
-This means for contributing developers an advantage because they do not need to build additional part of complex system, that is ruled by another developer who sets the rules for coding and also sometimes forgets to metion some :). They simply can develop their code their way (in their language and comletly separately from the rest of the system. They just need to follow some basic rules to make it all working together. There is also minimal chance of affecting the rest of the system by unstable driver.
+This means for contributing developers an advantage because they do not need to build additional part of complex program, that is ruled by another developer who sets the rules for coding and also sometimes forgets to metion some :). They simply can develop their code their way (in their language and comletly separately from the rest of the system. They just need to follow some basic rules to make it all working together. There is also minimal chance of affecting the rest of the system by unstable driver.
   
 # Scheme
 ![Basic system scheme](https://github.com/jveber/mq_system/blob/master/mq_system_diagram.png)
