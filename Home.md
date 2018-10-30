@@ -6,7 +6,7 @@ I own little Raspberry Pi and also a lot of different devices connected to this 
 
 At a time when I was thinking about / choosing an open source home automation system I came across and tried some existing solutions (Domticz, HomeAssistant and some other). Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was either very difficult, and/or it affected the rest of the functional solution by crash or stall.
 
-I lacked a solution that would be very transparent, scalable, extensible and stable. And that would give me some controll over the system to see what the f**k is happening inside the system. That's why I have designed & developed the MQ System.
+I lacked a solution that would be very transparent, scalable, extensible and stable. And solution that would give me some controll over the system to see what the f**k is happening inside the system. That's why I have designed & developed the MQ System.
 
 MQ System is supposed to be:
 * transparent (you may track to some degree what is going on), 
