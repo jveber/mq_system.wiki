@@ -30,7 +30,7 @@ The rest of the MQ System is expandable. Of course every crashed part means prob
 # Target audience
 MQ System is not for everyone. 
 
-First of all if you are using one type of sensors for example Z-Wave, you shoud use some specialized system for this kind of sensors and you do not need something like this. MQ System is for people who got more sensor systems and they need to make them all work together.
+First of all if you are using the only type of sensors for example Z-Wave, you shoud use some specialized system for this kind of sensors and you do not need something like this. MQ System is for people who got more sensor systems and they need to make them all work together.
 
 It is highly configurable but the overall complexity and lack of working installer scripts makes the system kind of hard to install and configure. As I mentined above it is not one program that you just execute and you see everything working.
 
