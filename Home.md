@@ -23,7 +23,7 @@ This means for contributing developers an advantage because they do not need to 
 ![Basic system scheme](https://github.com/jveber/mq_system/blob/master/mq_system_diagram.png)
 
 # Basic Design 
-Basic functionality of the solution is handled by standard widely used server - MQTT broker. You may choose broker you want - I use Mosquitto. Of course non-working MQTT broker is a big problem, because inter-module communication is not provided thus most of the modules are not able to fulfill it's purpose. So the MQTT broker is kind of stablity bottleneck and you need to pick some reliable broker. 
+Basic functionality of the solution is handled by standard widely used server - MQTT broker. You may choose broker you want - I use Mosquitto. Of course non-working MQTT broker is a big problem, because inter-module communication is vital and without it the most of the modules are not able to fulfill it's purpose. So the MQTT broker is kind of functionality bottleneck so you need to pick some reliable broker (server). 
 
 The rest of the MQ System is expandable. Of course every crashed part means problem, because you lack it's functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you can't work with devices of that module, but you may use other devices without problem.
 
