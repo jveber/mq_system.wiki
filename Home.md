@@ -2,7 +2,7 @@
 MQ System is a home automation system based on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single application but a set of applications (modules or servers if you want).
 
 # The Goal
-I own little Raspberry Pi and also a lot of different devices connected to this piece of hardware. Of course there are a lot of home automation solutions using one "system" that handle everything but using such systems limit you (not all sensors are available) and also mostly sensors and controller are really expensive together. So I got lot of different sensors using heterogenous communication systems. But I need to make this all working together...
+I own little Raspberry Pi and also a lot of different devices connected to this piece of hardware. Of course there are a lot of home automation solutions using one "system" that handle everything but using such systems limit you (not all sensors are available) and also some sensors are really expensive for some kind of controller. So I got lot of different sensors using heterogenous communication systems. But I need to make this all working together...
 
 At a time when I was thinking about / choosing an open source home automation system I came across and tried some existing solutions (Domticz, HomeAssistant and some other). Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was either very difficult, and/or it affected the rest of the functional solution by crash or stall.
 
