@@ -18,4 +18,19 @@ Status & Set messages are same.
 Both are used for value communication. The JSON format is used for message exchange. It has some advantages because if you connect to the MQTT broker using some "sub" program eg. "mosquitto_sub -topic #" you can see the communication and eventually debug it.
 
 Basic message content is:
+
 JSON OBJECT (container) { JSON STRING (name), JSON NUMBER (value) or JSON ARRAY (container) [ JSON NUMBER (value),  JSON STRING (units)] }
+
+Let's mention that **value** may be also other type than JSON NUMBER - it may be also BOOL, STRING....
+
+So the example of message is:
+
+Topic: "status/home/kitchen/termostat" 
+
+Message: { "Temperature", [ 24.5 , "°C"] }
+
+Also the sensor may report more than one value at once for example:
+
+Message: { "Temperature", [ 24.5 , "°C"], "Humidity", [45.5, "%" ] }
+
+Message is bound to the time it is send / recieved thus the time is not reported and also it is not possible to send more values at once. 
