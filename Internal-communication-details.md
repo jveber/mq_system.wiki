@@ -18,9 +18,4 @@ Status & Set messages are same.
 Both are used for value communication. The JSON format is used for message exchange. It has some advantages because if you connect to the MQTT broker using some "sub" program eg. "mosquitto_sub -topic #" you can see the communication and eventually debug it.
 
 Basic message content is:
-* JSON OBJECT
-  * name
-  * value or
-  * array
-      * value
-      * units
+JSON OBJECT (container) { JSON STRING (name), JSON NUMBER (value) or JSON ARRAY (container) [ JSON NUMBER (value),  JSON STRING (units)] }
