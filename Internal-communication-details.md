@@ -25,7 +25,7 @@ Let's mention that **value** may be also other type than JSON NUMBER - it may be
 
 So the example of message is:
 
-Topic: "status/home/kitchen/termostat" 
+Topic: "status/home/kitchen/thermostat" 
 
 Message: { "Temperature", [ 24.5 , "°C"] }
 
@@ -33,4 +33,4 @@ Also the sensor may report more than one value at once for example:
 
 Message: { "Temperature", [ 24.5 , "°C"], "Humidity", [45.5, "%" ] }
 
-Message is bound to the time it is send / recieved thus the time is not reported and also it is not possible to send more values at once. 
+Message is bound to the time it is send / recieved thus the time is not reported and also it is not possible to send more values at once.
