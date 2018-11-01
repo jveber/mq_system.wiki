@@ -42,3 +42,4 @@ Right now it is ready for skilled ideally Unix/Linux user who knows at least how
 
 # Want to know more about it?
 [[Internal communication details]]
+[[How does logging work?]]
