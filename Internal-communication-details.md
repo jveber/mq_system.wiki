@@ -34,3 +34,8 @@ Also the sensor may report more than one value at once for example:
 Message: { "Temperature", [ 24.5 , "°C"], "Humidity", [45.5, "%" ] }
 
 Message is bound to the time it is send / recieved thus the time is not reported and also it is not possible to send more values at once.
+
+# MQTT Communication
+All modules (servers) contain MQTT client that is connected from start to central MQTT server (broker). This is because of logging but also because module without connection to MQTT broker can't recieve / send data from / to other modules and is kind of useless.
+
+MQ_System contain also programs without MQTT but such are called tools and are used to help with network scanning and with configuration of related network modules (servers).  
