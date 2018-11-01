@@ -1,3 +1,5 @@
 # How does configuration work
 Right now we support only Unix paths thus the configuration for MQ_System is stored in directory _/etc/mq_system_. The formet of config files is... well not exactly standard. It is:
-`structured, hierarchical configuration`. It allows pretty robust way to write configurations unlike standard Unix confugrations however it requires a study to understand how the configuration files are strucutred. The strucure is similar to JSON but it's not a JSON. It is just [libconfig++ format](https://www.hyperrealm.com/libconfig/libconfig_manual.html#Configuration-Files).  
+`structured, hierarchical configuration`. It allows pretty robust way to write configurations unlike standard Unix confugrations however it requires a study to understand how the configuration files are strucutred. The strucure is similar to JSON but it's not a JSON. It is just [libconfig++ format](https://www.hyperrealm.com/libconfig/libconfig_manual.html#Configuration-Files).
+
+If you make a mistake in configuration file (especially in the system configuration file) all modules will refuse to start. And the error will be visible only in the default logging location (in file), beacuse since the configuration is not loaded the additional logging intefaces are not connected.  
