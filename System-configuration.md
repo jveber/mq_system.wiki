@@ -22,3 +22,16 @@ As you can see it is pretty simple and it is also possible to use remote MQTT br
 Right now the basic library (mq_lib) does not support secured (TLS) connection. It won't be probably problem to add it but right now since I'm using it only locally I did now require it and I got some problems to compile Mosquitto with LibreSSL thus I decided not to add this feature yet.
 
 ## Logging
+There is also basic configuration for module logging interface.
+
+<pre>
+log_level = 3;	# trace = 0, debug = 1, info = 2, warn = 3, err = 4, critical = 5, off = 6
+</pre>
+
+Log level (log_level) sets the verbosity of logging used by default by all modules. Individual modules may also support this setting in its configuration file to override system setting and set different logging level individually. But unless overriden, the modules will log according this setting.
+
+<pre>
+log_file = "";					# eg. /var/log/mq_system/mq_system.log
+log_db = "/var/db/mq_log.db";	# eg. /var/db/mq_log.db
+log_mqtt = true;				# eg. true / false
+</pre>
