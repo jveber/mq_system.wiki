@@ -43,3 +43,5 @@ Right now it is ready for skilled ideally Unix/Linux user who knows at least how
 # Want to know more about it?
 * [[Internal communication details]]
 * [[System configuration]]
+# Developer documentation
+* [[Standard library (C++) - mq_lib]]
