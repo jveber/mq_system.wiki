@@ -1,10 +1,13 @@
-Standard library is used by all modules in this repository. I provides a stub and bsic functionality used by all modules.
+Standard library is used by all modules in this repository. I provides a stub and basic functionality used by all modules.
 
+It is all running in sequence described below and during basic daemon module construction.
 # logging setup and basic configuration
 # daemonize
+# handler for termination
 # load system configuration
 # connect mqtt
-# handler for termination
+
+It may throw runtime expection (with fail description) if something goes really wrong (critical error) thus user must catch it and report it (using logger). Ofcourse exception terminates the module.
 
  
 
