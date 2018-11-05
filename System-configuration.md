@@ -3,7 +3,7 @@ Right now we support only Unix paths thus the configuration for MQ_System is sto
 `structured, hierarchical configuration`. It allows pretty robust way to write configurations unlike standard Unix confugrations however it requires a study to understand how the configuration files are strucutred. The strucure is similar to JSON but it's not a JSON. It is just [libconfig++ format](https://www.hyperrealm.com/libconfig/libconfig_manual.html#Configuration-Files).
 
 # System configuration file
-System configuration file is located on _/etc/mq_system/system.conf_. 
+System configuration file is located on _/etc/mq_system/system.conf_ (this is hardcodded location - if you need to chenge it edit file _mq_lib.cpp_. 
 If you make a mistake in system configuration file all modules will refuse to start. And the error will be visible only in the default logging location (system log), beacuse since the configuration is not loaded the additional logging intefaces are not (yet) connected.
 
 This file contain only basic configuration used by all modules.
