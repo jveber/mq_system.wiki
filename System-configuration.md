@@ -3,8 +3,10 @@ Right now we support only Unix paths thus the configuration for MQ_System is sto
 `structured, hierarchical configuration`. It allows pretty robust way to write configurations unlike standard Unix confugrations however it requires a study to understand how the configuration files are strucutred. The strucure is similar to JSON but it's not a JSON. It is just [libconfig++ format](https://www.hyperrealm.com/libconfig/libconfig_manual.html#Configuration-Files).
 
 # System configuration file
-System configuration file is located on _/etc/mq_system/system.conf_. This file contain only basic configuration used 
-by all modules. Especially the MQTT connection details:
+System configuration file is located on _/etc/mq_system/system.conf_. 
+If you make a mistake in system configuration file all modules will refuse to start. And the error will be visible only in the default logging location (system log), beacuse since the configuration is not loaded the additional logging intefaces are not (yet) connected.
+
+This file contain only basic configuration used by all modules. Especially the MQTT connection details:
 
 <pre>
 connection:	{
@@ -15,4 +17,3 @@ connection:	{
 
 As you can see it is pretty simple and it is also possible to use remote MQTT broker. Right now the basic library (mq_lib) does not support secured (TLS) connection. It won't be probably problem to add it but right now since I'm using it only locally I did now require it. 
 
-If you make a mistake in system configuration file all modules will refuse to start. And the error will be visible only in the default logging location (in file), beacuse since the configuration is not loaded the additional logging intefaces are not connected.  
