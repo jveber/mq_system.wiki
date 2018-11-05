@@ -5,6 +5,7 @@ Right now we support only Unix paths thus the configuration for MQ_System is sto
 # System configuration file
 System configuration file is located on _/etc/mq_system/system.conf_. 
 If you make a mistake in system configuration file all modules will refuse to start. And the error will be visible only in the default logging location (system log), beacuse since the configuration is not loaded the additional logging intefaces are not (yet) connected.
+
 This file contain only basic configuration used by all modules. Especially the MQTT connection details:
 
 <pre>
