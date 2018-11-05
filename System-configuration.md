@@ -13,6 +13,6 @@ connection:	{
 };
 </pre>
 
-As you can see it is pretty simple but it is also possible to use remote MQTT broker. Right now the basic library (mq_lib) does not support secured (TLS) connection. It won't be probably problem to add it but right now since I'm using it only locally I did now require it. 
+As you can see it is pretty simple and it is also possible to use remote MQTT broker. Right now the basic library (mq_lib) does not support secured (TLS) connection. It won't be probably problem to add it but right now since I'm using it only locally I did now require it. 
 
 If you make a mistake in system configuration file all modules will refuse to start. And the error will be visible only in the default logging location (in file), beacuse since the configuration is not loaded the additional logging intefaces are not connected.  
