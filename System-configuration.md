@@ -6,12 +6,12 @@ Right now we support only Unix paths thus the configuration for MQ_System is sto
 System configuration file is located on _/etc/mq_system/system.conf_. This file contain only basic configuration used 
 by all modules. Especially the MQTT connection details:
 
-`
+`<pre>
 connection:	{
 	host = "127.0.0.1"; # MQTT host (default on localhost)
 	port = 1883;      # MQTT port (default 1833)
 };
-`
+<pre>`
 
 As you can see it is pretty simple but it is also possible to use remote MQTT broker. Right now the basic library (mq_lib) does not support secured (TLS) connection. It won't be probably problem to add it but right now since I'm using it only locally I did now require it. 
 
