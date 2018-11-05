@@ -41,3 +41,8 @@ This setting is used to set the logging outpout of all modules. Since the system
 log_file may also be used to get additional log, easy to view using standard OS text tools (less, grep...). 
 
 System logger is removed (replaced), once you set any of these loggers.
+
+# What about configuration of individual modules
+It is reccomended to use individual configuration file for every module to store it's configuration, also the libconfig++ is available as a part of standard module interface provided by system. SO the moedules that are supported by me in this repository are using it. But configuration settings are different for individual modules thus it's described at corresponding pages of individual modules. 
+
+External developers may decide what configuration settings and tools are used in their own modules (based on language they use) so the configuration of external modules may also ignore system configuration described above. Yet it is recommended to support it to ease the system configuration.
