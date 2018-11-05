@@ -7,7 +7,7 @@ It is all running in sequence described below and during basic daemon module con
 # load system configuration
 # connect mqtt
 
-It may throw runtime expection (with fail description) if something goes really wrong (critical error) thus user must catch it and report it (using logger). Ofcourse exception terminates the module.
+It may throw runtime expection (with fail description) if something goes really wrong (critical error) thus user must catch it and report it (using logger). Of course exception terminates the module.
 
  
 
