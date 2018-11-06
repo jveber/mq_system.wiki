@@ -19,7 +19,7 @@ sensors: (
 For every sensor you need to define:
 
 ;pin 
-: the DHT is connected to (numbering is based on Broadcom numbered GPIO, in the range 0-53). It is actually handled by pigpio library so the information about GPIO mapping can be found [[http://abyz.me.uk/rpi/pigpio/pdif2.html#gpio HERE]]
+: the DHT is connected to (numbering is based on Broadcom numbered GPIO, in the range 0-53). It is actually handled by pigpio library so the information about GPIO mapping can be found [[http://abyz.me.uk/rpi/pigpio/pdif2.html#gpio]]
 
 
  
