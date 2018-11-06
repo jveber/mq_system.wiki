@@ -2,8 +2,19 @@
 [https://learn.adafruit.com/dht DHT] daemon is a module, that supports [https://cdn-learn.adafruit.com/downloads/pdf/dht.pdf DHT22] sensors, that are really cheap & that measure temperature & humidity. Tehnically it should be able to support also DHT11 (with small change) but I was not able to test it, so only DHT22 is supported right now.
 
 DHT is "one-wire" sensor. Unlike Dallas 1-Wire it is one wire per sensor so the sensor may be connected directly to RPi pin. However you need (scrifice) as many pin connectors as sensors.
-== Configuration ==
 
+If you need to measure humidity the DHT is ideal sensor especially if you don't want to spend fortune for sensor. 
+== Configuration ==
+Configuration of DHT daemon is stored in file at hardcoded location /etc/mq_system/mq_dht_daemon.conf. It contain information about the sensors. It supports any number of sensors.
+<pre>
+sensors: (
+    {
+       pin: 20;
+       name: "home/living_room";
+       interval = 60;
+    },
+);
+</pre>
 
 
  
