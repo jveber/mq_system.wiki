@@ -26,15 +26,15 @@ For every sensor you need to define:
 : is the number of seconds between value reports. I'd not reccomend using less than 5 and also it is implemented the way, that all sensors are reported sequentially. So more sensors the higher value is needed. Also the read of one sensor may take longer than one second. Actually it takes 3-30 seconds depending on error rate.
 
 It if also possible to specify '''log_level''' for this sensor to override system setting as described in [[System configuration#Logging]].
-== Daemon Result == 
+== Daemon Operation == 
 Daemon is able only to report values from connected and configured sensors.
 
 The report of this sensor contain '''Temperature''', '''Humidity''' and '''Dew-point'''. Temperature & Humidity is measured 3 times and the average of measured values is reported. The Dew-point is calcualted using measurement result of humidity and temeprature.
 
 == Module Requirements ==
 
-In order to build this module the pigpio [http://abyz.me.uk/rpi/pigpio/] or [https://github.com/joan2937/pigpio]. Pigpio is detected by cmake module in standard path. If you use some custom path or local build you need to edit cmake or pigpio cmake module. 
+In order to build this module the pigpio [http://abyz.me.uk/rpi/pigpio/] or [https://github.com/joan2937/pigpio]. Pigpio may be available as a standard system (program/library) package.
 
-In MQ_System the pigpiod deamon is used and all the daemons that require GPIO access or I2C access are using conection to pigpiod daemon and use it's features.
+In MQ_System the pigpiod deamon is used and all the daemons that require GPIO access or I2C access are using conection to pigpiod daemon and use it's features. Pigpio is detected by cmake module in standard path. If you use some custom path or local build you need to edit path with ccmake.
 
-Module is build by default once the pigpio is present.
+This module is build by default once the pigpio is detected on the system.
