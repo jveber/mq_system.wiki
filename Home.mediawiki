@@ -42,6 +42,8 @@ Right now it is ready for skilled ideally Unix/Linux user who knows at least how
 == Want to know more about it? ==
 * [[Internal communication details]]
 * [[System configuration]]
+* Modules
+** [[ mq_dht_daemon ]]
 == Developer documentation ==
 * [[Rules & Reccomendations for developers of additional modules]]
 * [[Introduction Rules & Reccomendations for Developers Who Want to Contribute to This Repository]]
