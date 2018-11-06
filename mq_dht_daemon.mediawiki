@@ -30,3 +30,11 @@ It if also possible to specify '''log_level''' for this sensor to override syste
 Daemon is able only to report values from connected and configured sensors.
 
 The report of this sensor contain '''Temperature''', '''Humidity''' and '''Dew-point'''. Temperature & Humidity is measured 3 times and the average of measured values is reported. The Dew-point is calcualted using measurement result of humidity and temeprature.
+
+== Module Requirements ==
+
+In order to build this module the pigpio [http://abyz.me.uk/rpi/pigpio/] or [https://github.com/joan2937/pigpio]. Pigpio is detected by cmake module in standard path. If you use some custom path or local build you need to edit cmake or pigpio cmake module. 
+
+In MQ_System the pigpiod deamon is used and all the daemons that require GPIO access or I2C access are using conection to pigpiod daemon and use it's features.
+
+Module is build by default once the pigpio is present.
