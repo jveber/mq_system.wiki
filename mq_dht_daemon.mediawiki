@@ -4,7 +4,7 @@
 DHT is "one-wire" sensor. Unlike Dallas 1-Wire it is one wire per sensor so the sensor may be connected directly to RPi pin. However you need (scrifice) as many pin connectors as sensors.
 
 If you need to measure humidity the DHT is ideal sensor especially if you don't want to spend fortune for sensor. 
-== Configuration ==
+== Daemon Configuration ==
 Configuration of DHT daemon is stored in file at hardcoded location /etc/mq_system/mq_dht_daemon.conf. It contain information about the sensors. It supports any number of sensors.
 <pre>
 sensors: (
@@ -26,8 +26,7 @@ For every sensor you need to define:
 : is the number of seconds between value reports. I'd not reccomend using less than 5 and also it is implemented the way, that all sensors are reported sequentially. So more sensors the higher value is needed. Also the read of one sensor may take longer than one second. Actually it takes 3-30 seconds depending on error rate.
 
 It if also possible to specify '''log_level''' for this sensor to override system setting as described in [[System configuration#Logging]].
-
+== Daemon Result == 
+Daemon is able only to report values from connected and configured sensors.
 
 The report of this sensor contain '''Temperature''', '''Humidity''' and '''Dew-point'''. Temperature & Humidity is measured 3 times and the average of measured values is reported. The Dew-point is calcualted using measurement result of humidity and temeprature.
-
- 
