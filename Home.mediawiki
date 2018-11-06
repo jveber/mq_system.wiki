@@ -37,7 +37,6 @@ It is highly configurable but the overall complexity and lack of working install
 So the target adience is not (yet) BFU that install some software and just see everything working or click something in graphic interface to see everything working... 
 
 Right now it is ready for skilled ideally Unix/Linux user who knows at least how to write something into comfiguration files and who is willing to spend sime time resolving issues: looking into wiki here, into system documentation and maybe even looking into code sometimes.
-https://github.com
 ----
 
 == Want to know more about it? ==
