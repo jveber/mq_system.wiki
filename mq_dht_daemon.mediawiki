@@ -25,7 +25,7 @@ For every sensor you need to define:
 ;interval
 : is the number of seconds between value reports. I'd not reccomend using less than 5 and also it is implemented the way, that all sensors are reported sequentially. So more sensors the higher value is needed. Also the read of one sensor may take longer than one second. Actually it takes 3-30 seconds depending on error rate.
 
-It if also possible to specify '''log_level''' for this sensor to override system setting as described in [[System configuration:Logging]].
+It if also possible to specify '''log_level''' for this sensor to override system setting as described in [[System configuration#Logging]].
 
 
 The report of this sensor contain '''Temperature''', '''Humidity''' and '''Dew-point'''. Temperature & Humidity is measured 3 times and the average of measured values is reported. The Dew-point is calcualted using measurement result of humidity and temeprature.
