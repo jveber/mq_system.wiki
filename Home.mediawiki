@@ -44,6 +44,7 @@ Right now it is ready for skilled ideally Unix/Linux user who knows at least how
 * [[System configuration]]
 * Modules
 ** [[ mq_dht_daemon ]]
+** [[ mq_db_daemon ]]
 == Developer documentation ==
 * [[Rules & Reccomendations for developers of additional modules]]
 * [[Introduction Rules & Reccomendations for Developers Who Want to Contribute to This Repository]]
