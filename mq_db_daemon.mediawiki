@@ -46,7 +46,11 @@ So db contain an array of monitored sensors. Values of sensors that are not list
 ;name
 : name is the MQTT name of the sensor - mostly defined in configuration of the daemon that provides values.
 ;values
-: is an array of monitored values and also setting how the values are stored in the database. Any sensor may report more than one value (that is defined in MQ_System communication [[Internal communication details]]).
+: is an array of monitored values and also setting how the values are stored in the database. Any sensor may report more than one value (that is defined in MQ_System communication [[Internal communication details]]). Every elemnt of the array values contain value definition:
+;name
+: is the name of the value (this is mostly predefined name by the deamon that report the values). This is the only required member of the object.
+;precision
+: precision is optional
 
 ;log_level
 : It is also possible to specify ''log_level'' for this daemon to override system setting as described in [[System configuration#Logging]]. 
