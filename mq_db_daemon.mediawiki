@@ -1,1 +1,19 @@
-The purpose of database daemon is to presitently & effectively store sensor data in order to be able to wirk with history of measurements. Right now there is only one database interface and it's Sqlite.
+== What does DB daemon ==
+The purpose of database daemon is to presitently & effectively store sensor data in order to be able to work with history of measurements. Right now there is only one database interface and it's [https://www.sqlite.org/ Sqlite].
+== Database Tables Description ==
+
+
+== Daemon Configuration ==
+Deamon supports pretty complicated configuration in order to help with effective storage.
+
+;uri
+: this parameter specify where to store database file (SqLite store the database in a single file defined by this path). 
+<pre>
+uri = "/var/db/mq_system.db";
+</pre>
+;db
+: database configuration
+
+;log_level
+: It is also possible to specify ''log_level'' for this daemon to override system setting as described in [[System configuration#Logging]]. 
+
