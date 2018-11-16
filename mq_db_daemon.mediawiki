@@ -7,7 +7,7 @@ Thanks to extended configuration options it is possible to reduce database size 
 
 Tables are designed the way to save space in the database. The tables that contain measured values are only '''valreal''' and '''valbool'''. Tehchnically right now we fully support only storing real values with almost prepared (but not well tested) support for booleans. Other types are not supported at all.
 
-Table valsensor (name may change) is there only (a VIEW - but using TABLE) for WebUI as it references (contains) only latest values for all sensor:value pairs to be able to project with them in the UI without complicated (time-eating) search in valreal. Values in this table are automatically rewritten by every INSERT to valreal using TRIGGER. There is no alternative VIEW for valbool rigt now.     
+Table valsensor (name may change) is there only (a VIEW - but using TABLE) for WebUI as it references (contains) only latest values for all sensor:value pairs to be able to project them in the UI without complicated (time-eating) search in valreal. Values in this table are automatically rewritten by every INSERT to valreal using TRIGGER. There is no alternative VIEW for valbool rigt now.     
 == Daemon Configuration ==
 Deamon supports pretty complicated configuration in order to help with effective storage.
 
