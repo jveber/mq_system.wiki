@@ -7,3 +7,5 @@ The '''only rule''' that such developers must keep up is to support the  communi
 I recommend to use similar configuration files or at lest same path of configuration files. Also support of ''system configuration file'' is a really good feature. Although I understand that the current format of configuration files may not be easy to process.
 
 I recommend to use libraries/tools used by the MQ_System so the user does not need multiple libraries to achieve the same goal. Although I understand that someone may have different requirements on quality of selected components, require some specific language bindings not supported by libraries I selected...
+
+I also recommend you to write me about the module once it is ready to use so I can link (inform about) your project on this wiki.
