@@ -46,6 +46,6 @@ Right now it is ready for skilled ideally Unix/Linux user who knows at least how
 ** [[ mq_dht_daemon ]]
 ** [[ mq_db_daemon ]]
 == Developer documentation ==
-* [[Rules & Reccomendations for developers of additional modules]]
-* [[Introduction Rules & Reccomendations for Developers Who Want to Contribute to This Repository]]
+* [[Rules & Reconmendations for developers of additional modules]]
+* [[Introduction Rules & Recommendations for Developers Who Want to Contribute to This Repository]]
 ** [[mq_lib standard MQ_System library]]
