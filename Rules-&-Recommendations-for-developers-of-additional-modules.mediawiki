@@ -2,7 +2,7 @@ I do not plan to support more modules than those I have uploaded here and which 
 
 Nevertheless; I encourage others to extend the MQ_System, because it's easy and it's good also for this project. By design the MQ_System allows other completely separated projects of modules that others may use as a part of the system. Thus actually my support of such modules is not necessary at all.
 == Rules ==
-The '''only rule''' that such developers must keep up is to support the  communication protocol see: [[Internal communication details]]. I can promise that I won't change it. But it's possible that I'll extend it (eg. support for [[https://msgpack.org/ MessagePack]] alongside JSON)
+The '''only rule''' that such developers must keep up is to support the  communication protocol see: [[Internal communication details]]. I can promise that I won't change it. But it's possible that I'll extend it (eg. support for [https://msgpack.org/ MessagePack] alongside JSON)
 == Recommendations ==
 I recommend to use similar configuration files or at lest same path of configuration files. Also support of ''system configuration file'' is a really good feature. Although I understand that the current format of configuration files may not be easy to process.
 
