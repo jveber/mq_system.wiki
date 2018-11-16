@@ -37,7 +37,7 @@ log_db = "/var/db/mq_log.db";	# eg. /var/db/mq_log.db
 log_mqtt = true;		# eg. true / false
 </pre>
 
-This setting is used to set the logging outpout of all modules. Since the system has it's own web interface, it is recommended to use log_db (interface for database logging configuration) and log_mqtt realtime logging interface supported by web client.
+This setting is used to set the logging outpout of all modules. Since the system has it's own web interface, it is recommended to use log_db (interface for database logging configuration - database logging uses SQLite and separate file used only for logging!) and log_mqtt realtime logging interface supported by web client.
 
 log_file may also be used to get additional log, easy to view using standard OS text tools (less, grep...). 
 
