@@ -3,7 +3,7 @@ The purpose of database daemon is to presitently & effectively store sensor data
 
 Thanks to extended configuration options it is possible to reduce database size sagnificantly.
 == Database Tables Description ==
-
+[[https://github.com/jveber/mq_system/blob/master/database_schema.png]]
 
 == Daemon Configuration ==
 Deamon supports pretty complicated configuration in order to help with effective storage.
