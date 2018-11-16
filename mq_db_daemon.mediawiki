@@ -1,5 +1,7 @@
 == What does DB daemon ==
 The purpose of database daemon is to presitently & effectively store sensor data in order to be able to work with history of measurements. Right now there is only one database interface and it's [https://www.sqlite.org/ Sqlite].
+
+Thanks to extended configuration options it is possible to reduce database size sagnificantly.
 == Database Tables Description ==
 
 
@@ -50,7 +52,11 @@ So db contain an array of monitored sensors. Values of sensors that are not list
 ;name
 : is the name of the value (this is mostly predefined name by the deamon that report the values). This is the only required member of the object.
 ;precision
-: precision is optional
+: precision is optional parameter and is designated to reduce number of records in database because if the (absolute) value change is less than defined value it is not stored to database. (double type)
+;interval
+: interval is also optional parameter and is designated to reduce number of records in database because values that arrive sooner than in defined value of interval (in seconds) is not recorded to database. (double type)   
+;averaging
+: averaging is also optional parameter and is designated to improve the precision of measurement by computing the average value over the time. It is good to combine it with interval (because the value is computed over defined interval) and also with precision (because the value is not influenced by short peaks). (bool type)
 
 ;log_level
 : It is also possible to specify ''log_level'' for this daemon to override system setting as described in [[System configuration#Logging]]. 
