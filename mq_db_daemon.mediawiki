@@ -3,7 +3,7 @@ The purpose of database daemon is to presitently & effectively store sensor data
 
 SQLite seems to be sufficent database for this type of application - we got only one writer (this db daemon) and few readers (multiuser WebUI; maybe Exe daemon in future). Also the database is used in a really simple way - request only set of data, add record,... such operations are handeld by SQLite wihtout any problem. Right now I'n not sure if support for another DB is necessary.   
 
-Thanks to extended configuration options it is possible to reduce database size sagnificantly. 
+Thanks to extended configuration options it is possible to reduce database size significantly. 
 == Database Tables Description ==
 [[https://github.com/jveber/mq_system/blob/master/database_schema.png]]
 
