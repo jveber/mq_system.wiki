@@ -1,0 +1,4 @@
+mq_exe_daemon is an execution daemon. It allows controlling the devices connected through the MQ_System. Daemon introduces LUA-based scripting interface to program scripts, that can read sensors compute and also write sensors.
+
+I was trying to provide enough functionality to MQ_System to be able to program daily required activities.
+ 
