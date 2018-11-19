@@ -8,7 +8,7 @@ Configuration of this daemn is pretty simple. It cooperates tightly with WebUI s
 So the available configuration options are only:
 
 ;uri
-: this parameter specify where to store database file (SqLite store the database in a single file defined by this path). This database may not be connected to MQ_System database, because it's used only by this daemon to presitently store user defined scripts. Right now it supports only [https://www.sqlite.org/ SQLite] and it should be enough for this type of storage. It might support also storage to some kind of plain text file also but - we need to be able to R/W it in WebUI so the DB way seemd to be the simplest.
+: this parameter specify where to store database file (SqLite store the database in a single file defined by this path). This database may not be connected to MQ_System database, because it's used only by this daemon to presitently store user defined scripts. Right now it supports only [https://www.sqlite.org/ SQLite] but it should be enough for this type of storage. It might support also storage to some kind of plain text file also but - we need to be able to R/W it in WebUI so the DB way seemd to be the simplest.
 <pre>
 uri = "/var/db/mq_exe_system.db";
 </pre>
