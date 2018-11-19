@@ -13,4 +13,5 @@ So the available configuration options are only:
 uri = "/var/db/mq_exe_system.db";
 </pre>
 ;log_level
-: It is also possible to specify log_level for this daemon to override system setting as described in [[System configuration#Logging]]. 
+: It is also possible to specify log_level for this daemon to override system setting as described in [[System configuration#Logging]].
+== Database Tables Description == 
