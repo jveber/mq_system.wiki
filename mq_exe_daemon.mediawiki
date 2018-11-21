@@ -27,4 +27,13 @@ Exe daemon on start or on reload:
 * it registers for messages of sensors involved
 * it creates thread for every script prepares separate stack for every script and start them all.
 == Scripts ==
-LUA syntax and basic language is described in [https://www.lua.org/manual/5.3/ Lua Reference] chapter 3. Standard libraries are not implemented in MQ_System right now - because I considered it to be unsafe. 
+LUA syntax and basic language is described in [https://www.lua.org/manual/5.3/ Lua Reference] chapter 3. Standard libraries are not implemented in MQ_System right now, instead there is specialized MQ_System library.
+=== MQ System Lua Library documentation ===
+LUA is a lagnuage that allow custom "C" implemented bindings. In MQ_System scripts are narrowly specialized thus only set of functions is required & also provided.
+==== print ====
+==== wait_and & wait_or ====
+==== register_value ====
+==== request_value ====
+==== write_value ====
+==== report_value ====
+==== Some standard libos methods ====
