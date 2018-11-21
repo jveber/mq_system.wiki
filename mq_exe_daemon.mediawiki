@@ -26,3 +26,5 @@ Exe daemon on start or on reload:
 * it uses as static scan to find all the sensors involved (using simple scanner that unfortunately has no knowledge of comments in LUA - so be careful with comments).
 * it registers for messages of sensors involved
 * it creates thread for every script prepares separate stack for every script and start them all.
+== Scripts ==
+LUA syntax and basic reference is described in [https://www.lua.org/manual/5.3/ Lua Reference]
