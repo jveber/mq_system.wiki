@@ -1,4 +1,6 @@
-mq_exe_daemon is an execution daemon. It allows controlling the devices connected through the MQ_System. Daemon introduces LUA-based scripting interface to program scripts, that can read sensors compute and also write sensors.
+mq_exe_daemon is an execution daemon. It allows controlling the devices connected through the MQ_System. Daemon introduces LUA-based scripting interface to program scripts, that can read sensors, compute and also write sensors.
+
+It is probably most complicated part of the system!
 
 I was trying to provide enough functionality to MQ_System to be able to program daily required activities.
 
@@ -15,3 +17,10 @@ uri = "/var/db/mq_exe_system.db";
 ;log_level
 : It is also possible to specify log_level for this daemon to override system setting as described in [[System configuration#Logging]].
 == Database Tables Description == 
+
+== How does it work ==
+Exe daemon on start or on reload:
+* reads the script database for all scripts (name + content)
+* it uses as static scan to find all the sensors involved (using simple scanner that unfortunately has no knowledge of comments in LUA - so be careful with comments).
+* it registers for messages of sensors involved
+* it creates thread for every script prepares separate stack for every script and start them all.
