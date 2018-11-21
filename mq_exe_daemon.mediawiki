@@ -17,7 +17,7 @@ uri = "/var/db/mq_exe_system.db";
 ;log_level
 : It is also possible to specify log_level for this daemon to override system setting as described in [[System configuration#Logging]].
 == Database Tables Description == 
-[https://github.com/jveber/mq_system/raw/master/script_db.png]
+[[https://github.com/jveber/mq_system/blob/master/script_db.png]]
 == How does it work ==
 Exe daemon on start or on reload:
 * reads the script database for all scripts (name + content)
