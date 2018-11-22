@@ -31,6 +31,13 @@ LUA syntax and basic language is described in [https://www.lua.org/manual/5.3/ L
 === MQ System Lua Library documentation ===
 LUA is a lagnuage that allow custom "C" implemented bindings. In MQ_System scripts are narrowly specialized thus only set of functions is required & also provided.
 ==== print ====
+Print method may be used to debug a script. Print accept one or more parameters that are convertible to string, concentrates them in order and prints them using log message of type info.
+Exemple:
+<pre>
+ print("Testing: ", 32.5)
+</pre> 
+ [11/22/18 06:20:07.779][mq_exe_daemon][007062][info] [LUA] Testing: 32.5
+ [11/22/18 06:20:06.815][mq_exe_daemon][007062][trace] Script Test started 
 ==== wait_and & wait_or ====
 ==== register_value ====
 ==== request_value ====
