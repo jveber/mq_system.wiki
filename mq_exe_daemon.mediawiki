@@ -30,13 +30,13 @@ Exe daemon on start or on reload:
 LUA syntax and basic language is described in [https://www.lua.org/manual/5.3/ Lua Reference] chapter 3. Standard libraries are not implemented in MQ_System right now, instead there is specialized MQ_System library.
 === MQ System Lua Library documentation ===
 LUA is a lagnuage that allow custom "C" implemented bindings. In MQ_System scripts are narrowly specialized thus only set of functions is required & also provided.
-==== print ====
-Print method may be used to debug a script. Print accept one or more parameters that are convertible to string, concentrates them in order and prints them using log message of type info.
+==== debug ====
+Debug function may be used to debug a script. Debug accepts one or more parameters that are convertible to string, concentrates them in order and prints them using log message of type debug. If you masked the messages of debug type in MQ_System - you wont be able to see the messages - see '''log_level'''.
 Exemple:
 <pre>
- print("Testing: ", 32.5)
+ debug("Testing: ", 32.5)
 </pre> 
- [11/22/18 06:20:07.779][mq_exe_daemon][007062][info] [LUA] Testing: 32.5
+ [11/22/18 06:20:07.779][mq_exe_daemon][007062][debug] [LUA] Testing: 32.5
  [11/22/18 06:20:06.815][mq_exe_daemon][007062][trace] Script Test started 
 ==== wait_and & wait_or ====
 Wait_? functions are the core of script flow controll. These functions are using system resources to suspend the script thread until something happends. This allows to run thousands of scripts without system overload. Thus every script that is supposed to run continuously should use this function.
