@@ -39,6 +39,8 @@ Exemple:
  [11/22/18 06:20:07.779][mq_exe_daemon][007062][info] [LUA] Testing: 32.5
  [11/22/18 06:20:06.815][mq_exe_daemon][007062][trace] Script Test started 
 ==== wait_and & wait_or ====
+Wait_? functions are the core of script flow controll. These functions are using system resources to suspend the script thread until something happends. This allows to run thousands of scripts without system overload. Thus every script that is supposed to run continuously should use this function.
+ 
 ==== register_value ====
 ==== request_value ====
 ==== write_value ====
