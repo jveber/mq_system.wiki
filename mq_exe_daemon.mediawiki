@@ -31,7 +31,15 @@ LUA syntax and basic language is described in [https://www.lua.org/manual/5.3/ L
 === MQ System Lua Library documentation ===
 LUA is a lagnuage that allow custom "C" implemented bindings. In MQ_System scripts are narrowly specialized thus only set of functions is required & also provided.
 ==== debug ====
-Debug function may be used to debug a script. Debug accepts one or more parameters that are convertible to string, concentrates them in order and prints them using log message of type debug. If you masked the messages of debug type in MQ_System - you wont be able to see the messages - see '''log_level'''.
+Debug function may be used to debug a script. Debug accepts one or more parameters that are convertible to string, concentrates them in order and prints them using log message of type debug. If you masked the messages of debug type in MQ_System - you won't be able to see the messages - see '''log_level'''.
+Exemple:
+<pre>
+ debug("Testing: ", 32.5)
+</pre> 
+ [11/22/18 06:20:07.779][mq_exe_daemon][007062][debug] [LUA] Testing: 32.5
+ [11/22/18 06:20:06.815][mq_exe_daemon][007062][trace] Script Test started 
+==== warn ====
+Warn function may be used to report unexpected behavior of the script. Warn accepts one or more parameters that are convertible to string, concentrates them in order and prints them using log message of type warn. If you masked the messages of warn type in MQ_System - you won't be able to see the messages - see '''log_level'''.
 Exemple:
 <pre>
  debug("Testing: ", 32.5)
