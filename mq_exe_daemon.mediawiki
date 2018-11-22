@@ -40,7 +40,19 @@ Exemple:
  [11/22/18 06:20:06.815][mq_exe_daemon][007062][trace] Script Test started 
 ==== wait_and & wait_or ====
 Wait_? functions are the core of script flow controll. These functions are using system resources to suspend the script thread until something happends. This allows to run thousands of scripts without system overload. Thus every script that is supposed to run continuously should use this function.
- 
+
+Both wait_and & wait_or are able to wait for one or more events. If they are supposed to wait for more than one event their behavior differs. wait_and wakes the script only if all events already happened while wait_or wakes the script if any event happened. Otherwise the functions share the code so they behave the same way.
+
+Both functions accept any number of two types of parameters: 
+* First type is special ''sensor:value'' variable produced (returned) by [[#register_value]] function. If this input is provided the wait function waits for report of defined value on defined sensor (sensor status reporting defined value).
+* Second type is a special ''string'' that define waiting time (so  it actually waits for defined time period as described below).
+===== Timewait string =====
+There alre two types of strings to define waiting  time:
+# NOW
+# EVERY
+
+NOW define waiting time as a time since now. Minimum waiting time is one second (it's minimum resolution in this type of scripts). Has a format ''NOW [0-9]+ (second|minute|hour|day|week|month)'' so you must decide what resolution you need and define number. "NOW 120 second" is technically the same as "NOW 2 minute" but if you need two minutes and one second you need to define "NOW 121 second".   
+   
 ==== register_value ====
 ==== request_value ====
 ==== write_value ====
