@@ -67,7 +67,7 @@ EVERY is much more sophisticated waiting approach. It allows the script to wait 
  EVERY(( MONTHDAY -?[0-9]+)|( WEEKDAY [0-6]))?( DAYHOUR [0-9]+)?( HOURMINUTE [0-9]+)?( MINUTESECOND [0-9]+)?
 So this way the sript is able to wait for defined day od the week... it may be combined together so you can wait for example for the 1st second of the 3rd minute at the 9 o'clock every monday.
 
-Values may also be negative eg. EVERY -1 MONTHDAY means the last day of the month. So it depends on the month length.  
+Values may also be negative for MONTHDAY for example EVERY -1 MONTHDAY means the last day of the month. So the wait time depends on the month length. If someone specify "31 MONTHDAY" it is triggered only on months that have 31 days! If someone sets "-31 MONTHDAY" it's also triggered only on months that have 31 days! The number be4 MONTHDAY is also limited to be in range [1...31] or [-1...-31].
 ==== register_value ====
 ==== request_value ====
 ==== write_value ====
