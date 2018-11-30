@@ -67,7 +67,13 @@ EVERY is much more sophisticated waiting approach. It allows the script to wait 
  EVERY(( MONTHDAY -?[0-9]+)|( WEEKDAY [0-6]))?( DAYHOUR [0-9]+)?( HOURMINUTE [0-9]+)?( MINUTESECOND [0-9]+)?
 So this way the sript is able to wait for defined day od the week... it may be combined together so you can wait for example for the 1st second of the 3rd minute at the 9 o'clock every monday.
 
-Values may also be negative for MONTHDAY for example EVERY -1 MONTHDAY means the last day of the month. So the wait time depends on the month length. If someone specify "31 MONTHDAY" it is triggered only on months that have 31 days! If someone sets "-31 MONTHDAY" it's also triggered only on months that have 31 days! The number be4 MONTHDAY is also limited to be in range [1...31] or [-1...-31].
+For MONTHDAY values may also be negative - for example EVERY -1 MONTHDAY means the last day of the month. So the wait time depends on the month length. If someone specify "31 MONTHDAY" it is triggered only on months that have 31 days! If someone sets "-31 MONTHDAY" it's also triggered only on months that have 31 days! The number be4 MONTHDAY is also limited to be in range [1...31] or [-1...-31].
+
+For WEEKDAY the days should be in range [0...6] and the first day of the week may depend on the current locale (or locale used by the compiler?). Also timezone does. So I expect that Monday is gonna be 0 and Sunday gonna be 6 but I recommend you to check it. If you set 7 or more it won't break the script but the value is calculated modulo 7 so the 7 is the same value as 0.
+
+For DAYHOUR the hour  should be in range [0...23] similar to the clock. Ofcourse surrent hour depends on locale (timezone). If you set 24 or more it won't break the script but the value is calculated modulo 24 so the 24 is the same value as 0.
+
+  
 ==== register_value ====
 ==== request_value ====
 ==== write_value ====
