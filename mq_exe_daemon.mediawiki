@@ -75,7 +75,11 @@ For DAYHOUR the hour  should be in range [0...23] similar to the clock. Ofcourse
 
   
 ==== register_value ====
+Regiter the value for usage by the script.
 ==== request_value ====
+Get the value.
 ==== write_value ====
+Write the value.
 ==== report_value ====
+Write the value but report it as a sensor. 
 ==== Some standard libos methods ====
