@@ -81,7 +81,10 @@ Regiter the value for usage by the script. This method accepts string in the for
 It supports variable number of arguments - you may register alll sensors you need by one call to register_value. Or you may use as many register_value as you register sensors.
 It returns special value of non-LUA type for every sensor:value you register. Value may be used by other functions eg. wait_X.
 ==== request_value ====
-Get the value.
+This method returns either number or bool depending on latest reported value by sensor. It may also return NIL if the sensor did not report any value yet.
+ 
+
+
 ==== write_value ====
 Write the value.
 ==== report_value ====
