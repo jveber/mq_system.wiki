@@ -71,11 +71,15 @@ For MONTHDAY values may also be negative - for example EVERY -1 MONTHDAY means t
 
 For WEEKDAY the days should be in range [0...6] and the first day of the week may depend on the current locale (or locale used by the compiler?). Also timezone does. So I expect that Monday is gonna be 0 and Sunday gonna be 6 but I recommend you to check it. If you set 7 or more it won't break the script but the value is calculated modulo 7 so the 7 is the same value as 0.
 
-For DAYHOUR the hour  should be in range [0...23] similar to the clock. Ofcourse surrent hour depends on locale (timezone). If you set 24 or more it won't break the script but the value is calculated modulo 24 so the 24 is the same value as 0.
+For DAYHOUR the hour should be in range [0...23] similar to the clock. Ofcourse current hour depends on locale (timezone). If you set 24 or more it won't break the script but the value is calculated modulo 24 so the 24 is the same value as 0.
 
-  
+For HOURMINUTE the minute should be in range [0...59] similar to the clock. If you set 60 or more it won't break the script but the value is calculated modulo 60 so the 60 is the same value as 0.  
+
+For MINUTESECOND the second should be in range [0...59] similar to the clock. If you set 60 or more it won't break the script but the value is calculated modulo 60 so the 60 is the same value as 0. Second accuracy is +/- 1.
 ==== register_value ====
-Regiter the value for usage by the script.
+Regiter the value for usage by the script. This method accepts string in the form "/something/something/...:something" so it is sensor:value definition. This method define what sensors shoud be monitored by the daemon.
+It supports variable number of arguments - you may register alll sensors you need by one call to register_value. Or you may use as many register_value as you register sensors.
+It returns special value of non-LUA type for every sensor:value you register. Value may be used by other functions eg. wait_X.
 ==== request_value ====
 Get the value.
 ==== write_value ====
