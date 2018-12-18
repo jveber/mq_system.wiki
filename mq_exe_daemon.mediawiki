@@ -89,5 +89,18 @@ The purpose of this function is to allow script to controll (or configure) the d
 ==== report_value ====
 Works almost the same as write_value but it does not prepare message with write request but it preapres message with report purpose. So it may be recognized as a value reported by sensor. 
 The purpose of this function is to create a sensor that may be recognized by other daemons/modules (or even other scripts).
-
+==== set_global ====
+Input to this method is a string (name of the global) and value (Boolean or Number).
+This method allows the scripts to store value to globally (to all scripts) accessible map.
+it does not return anything.
+==== get_global ====
+Input to this method is a string (name of the global).
+This method allows the scripts to retrieve value from globally (to all scripts) accessible map.
+It returns value of the variable (Number or Bool). If the value is not in the map it returns NIL value. 
 ==== Some standard libos methods ====
+These methods behave exactly the same way the standard methods does (same code). But the prefix "os." is not required - they are registered as global functions.
+* clock [https://www.lua.org/manual/5.3/manual.html#pdf-os.clock]
+* date [https://www.lua.org/manual/5.3/manual.html#pdf-os.date]
+* difftime [https://www.lua.org/manual/5.3/manual.html#pdf-os.difftime] 
+* time [https://www.lua.org/manual/5.3/manual.html#pdf-os.time]
+Other standard functions are not provided - yet I recommend to run exe_daemon with restricted priviledges (not root).
