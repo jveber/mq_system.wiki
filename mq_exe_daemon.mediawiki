@@ -105,6 +105,16 @@ These methods behave exactly the same way the standard methods does (same code).
 * time [https://www.lua.org/manual/5.3/manual.html#pdf-os.time]
 Other standard functions are not provided - yet I recommend to run exe_daemon with restricted priviledges (not root).
 == Example Scripts ==
+=== Basic Construct ===
+The basic presitent script construction follows:
+<pre>
+...
+while true do
+   wait_?(...)
+   ...
+end
+</pre>
+It is infinte cycle that contains wait_? function. Wait function force efficent sleep of the script until the event happens. If you ommit the wait it will work but (at least one of) your proccessor cores will be unnecessarily over-loaded (you may test it; check it). 
 === Button controll ===
 <pre>
 button = register_value("home/button/white:Button")
@@ -127,12 +137,24 @@ while true do
 end
 </pre>
 This script wait for the button to be pushed and once it is pushed it checks sunblind status and either rolls it up or down just the way to change it's current position.
-You can see the basic presitent script construction:
+=== Time controll ===
 <pre>
-...
+sunblind = register_value("home/bedroom/sunblind:Level")
 while true do
-   wait_?(...)
-   ...
+    wait_or("EVERY DAYHOUR 17")
+    cur_time = date("*t", time());
+    if cur_time.hour == 17 then
+       sunblind_value = request_value(sunblind)
+       if sunblind_value == nil or sunblind_value < 50 then
+          debug("Sunblind Down")
+          write_value("home/bedroom/sunblind:Level", 255)
+          wait_or("NOW 5 minute")
+       else
+          debug("Sunblind OK")
+          wait_or("NOW 1 hour")
+       end       
+    else
+      warn("Unexpected hour: ", cur_time.hour, " minute: ", cur_time.min)
+    end
 end
 </pre>
-It is infinte cycle that contains wait_? function. Wiat function force efficent sleep of the script until the event happens.  
