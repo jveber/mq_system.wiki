@@ -81,12 +81,13 @@ Regiter the value for usage by the script. This method accepts string in the for
 It supports variable number of arguments - you may register alll sensors you need by one call to register_value. Or you may use as many register_value as you register sensors.
 It returns special value of non-LUA type for every sensor:value you register. Value may be used by other functions eg. wait_X.
 ==== request_value ====
+Input is any number of variables retured by register_value. Number of output variables equals number of input variables. 
 This method returns either number or bool depending on latest reported value by sensor. It may also return NIL if the sensor did not report any value yet.
- 
-
-
 ==== write_value ====
-Write the value.
+Input to this method is a string in sensor:value format and value to write (Number or Bool). It assembles & transmits MQTT message with the request to write a value by (other) daemon/module.
+The purpose of this function is to allow script to controll (or configure) the device controlled by other daemon/module.
 ==== report_value ====
-Write the value but report it as a sensor. 
+Works almost the same as write_value but it does not prepare message with write request but it preapres message with report purpose. So it may be recognized as a value reported by sensor. 
+The purpose of this function is to create a sensor that may be recognized by other daemons/modules (or even other scripts).
+
 ==== Some standard libos methods ====
