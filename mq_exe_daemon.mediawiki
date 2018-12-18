@@ -104,3 +104,25 @@ These methods behave exactly the same way the standard methods does (same code).
 * difftime [https://www.lua.org/manual/5.3/manual.html#pdf-os.difftime] 
 * time [https://www.lua.org/manual/5.3/manual.html#pdf-os.time]
 Other standard functions are not provided - yet I recommend to run exe_daemon with restricted priviledges (not root).
+== Example Scripts ==
+=== Button controll ===
+<code>
+button = register_value("doma/cudlik/bila:Button")
+sunblind = register_value("doma/patro2/loznice/roleta:Level")
+while true do
+   wait_and(button)
+   button_value = request_value(button)
+   debug("Cudlikovano: ", cudlik_value)
+   if button_value ~= 0 then
+      roleta_value = request_value(sunblind)
+      debug("Roleta: ", roleta_value)
+      if roleta_value == nil or roleta_value < 50 then         
+         write_value("doma/patro2/loznice/roleta:Level", 255)
+         debug("Write roleta 100")
+      elseif roleta_value >= 50 then
+         write_value("doma/patro2/loznice/roleta:Level", 0)
+         debug("Write roleta 0")
+      end
+   end
+end
+</code>
