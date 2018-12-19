@@ -122,7 +122,7 @@ sunblind = register_value("home/bedroom/sunblind:Level")
 while true do
    wait_and(button)
    button_value = request_value(button)
-   debug("Cudlikovano: ", cudlik_value)
+   debug("Button value: ", button_value)
    if button_value ~= 0 then
       sunblind_value = request_value(sunblind)
       debug("Sunblind: ", sunblind_value)
