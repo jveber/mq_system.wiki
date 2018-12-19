@@ -1,0 +1,10 @@
+= What is Z-Wave? =
+Z-Wave is a wireless (800-900 MHz radio) communications protocol used primarily for home automation. It is a mesh network using low-energy radio waves to communicate from appliance to appliance, allowing for wireless control of residential appliances and other devices, such as lighting control, security systems, thermostats, windows, locks, swimming pools and garage door openers.
+
+This daemon is designed to allow support of Z-Wave network by MQ_System.
+= Prerequisites = 
+Z-Wave is pretty complicated and MQ_System is designed to be easy. So MQ_System can only work with existing Z-Wave network, but it contains no advanced controloll and ability to (set it up or) modify it.
+
+Thus you need additional software for Z-Wave management. I use [https://github.com/OpenZWave/open-zwave-control-panel OpenZwave Control Panel]. But any other SW might help too. The goal is to have working Z-Wave network before this deamon is started.
+
+MQ_System also provides tool [[ mq_zwave_tool ]] to help with Z-Wave scanning for further [[ mq_zwave_daemon ]] configuration (it is almost impossible to configure this daemon well without it).
