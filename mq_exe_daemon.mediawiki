@@ -158,3 +158,6 @@ while true do
     end
 end
 </pre>
+This script waits for any minute any second during 17 hour (it is not exactly specified using HOURMINUTE & MINUTESECOND so it may trigger anytime durng 17 hour) and than it shuts down the sunblind if it's not already closed or almost closed.
+If it's sloced it waits one hour (so it won't trigger again) and if not it will try to close it and waits only 5 miutes to check again. 
+ 
