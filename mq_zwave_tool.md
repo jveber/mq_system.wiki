@@ -1,0 +1,1 @@
+Tool is relatively simple program, that initializes the [http://www.openzwave.com/ OpenZWave] library and provides information about the network.
