@@ -1,1 +1,5 @@
 Tool is relatively simple program, that initializes the [http://www.openzwave.com/ OpenZWave] library and provides information about the network.
+The key values are ValueIDs that represent unique 64bit idenitfier of the value in Z-Wave network. ValueIDs are used in configuration of the [[mq_zwave_daemon]].
+Apart from ValueID the tool also provide all the infromation the Z-Wave provieds about it - Node and its name + description. Value name, its description, type, unit and current value.
+All the infromation is provided just to be able to identify ValueID you want to use in configuration of the [[mq_zwave_daemon]]  
+	
