@@ -8,3 +8,10 @@ Z-Wave is pretty complicated and MQ_System is designed to be easy. So MQ_System 
 Thus additional software for Z-Wave management might be needed. I use [https://github.com/OpenZWave/open-zwave-control-panel OpenZwave Control Panel]. But any other SW might help too. The goal is to have working Z-Wave network before this deamon is started.
 
 MQ_System also provides tool [[ mq_zwave_tool ]] to help with Z-Wave scanning for further [[ mq_zwave_daemon ]] configuration (it is almost impossible to configure this daemon well without it).
+= Configuration = 
+Deamon supports pretty complicated configuration in order to help with effective MQTT channel load.
+;driver_device
+: this parameter specify what device in the system is the Z-Wave controller. It is typically a serial device or usb device. I my case even though I use USB device, it is /dev/ttyACM0. 
+<pre>
+driver_device = "/dev/ttyACM0";
+</pre>
