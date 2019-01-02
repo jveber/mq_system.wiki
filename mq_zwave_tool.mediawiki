@@ -4,4 +4,5 @@ The key values are '''ValueIDs''' that represent unique 64bit idenitfier of the 
 
 Apart from ValueID the tool also provide all the infromation the Z-Wave provieds about it - Node and its name + description. Value name, its description, type, unit and current value.
 All the infromation is provided just to be able to identify ValueID you want to use in configuration of the [[mq_zwave_daemon]]  
-	
+
+OpenZWave does not guarantee that ValueID won't change; however it stays unique unless the network gets a significant intervention (hard reset, removing and adding nodes (that contain ValueIDs), etc.).
