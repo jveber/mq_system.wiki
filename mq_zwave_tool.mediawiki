@@ -11,4 +11,5 @@ Tool uses same configuration the [[mq_zwave_daemon]] but it uses '''only''' the 
 * driver_path
 * config_path
 * network_data_path
-Rest of the config file is parsed but not used by the tool.
+
+More about configuration at [[mq_zwave_daemon]]. Rest of the config file is parsed but not used by the tool.
