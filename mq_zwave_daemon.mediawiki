@@ -15,3 +15,5 @@ Deamon supports pretty complicated configuration in order to help with effective
 <pre>
 driver_device = "/dev/ttyACM0";
 </pre>
+;log_level
+: It is also possible to specify log_level for this daemon to override system setting as described in [[System configuration#Logging]]. 
