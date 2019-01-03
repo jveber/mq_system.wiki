@@ -23,4 +23,9 @@ driver_device = "/dev/ttyACM0";
 config_path = "/usr/local/etc/openzwave/";
 </pre>
 ;network_data_path
-: this parameter specify a path to a folder where the OpenZWave status (configuration) data will be saved. OpenZWave is able to store current configuration into a file. Such file is periodically updated and once the system is restarted it starts much more faster because it does not need to load all the data from Z-Wave but it uses stored status. Default path is ''/etc/mq_system/'' where the configuration files of mq_system are stored. File  is 
+: this parameter specify a path to a folder where the OpenZWave status (configuration) data will be saved. OpenZWave is able to store current configuration into a file. Such file is periodically updated and once the system is restarted it starts much more faster because it does not need to load all the data from Z-Wave but it uses stored status. Default path is ''/etc/mq_system/'' where the configuration files of mq_system are stored. Files are zwcfg_0x********.xml; options.xml; zwscene.xml.
+<pre>
+network_data_path = "/etc/mq_system/";
+</pre>
+;sensors
+: 
