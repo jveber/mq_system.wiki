@@ -28,4 +28,33 @@ config_path = "/usr/local/etc/openzwave/";
 network_data_path = "/etc/mq_system/";
 </pre>
 ;sensors
-: 
+: contain sensor configuration (array of values)
+<pre>
+sensors = (
+         {
+                name = "home/basement/heater";  # name for MQTT
+                values = ( 
+                    {
+                        value_id = 0x1000000084C8002L;  # identifier
+                        status = true;                  # read sensor
+                    },
+                    {
+                        value_id = 0x1000000084C4042L;  # identifier
+                        status = true;                  # read sensor
+                        refresh = 120;
+                    }
+                );
+            },
+            {
+                name = "home/bedroom/sunblind";    # name for MQTT
+                values = (
+                    {
+                        value_id = 0x100000002498001L;  # identifier
+                        refresh_limit = 10;             # min seconds between value reports
+                        status = true;                  # read sensor
+                        set = true;                     # write sensor
+                    }
+                );
+            }
+); 
+</pre>
