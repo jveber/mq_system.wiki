@@ -16,4 +16,9 @@ Deamon supports pretty complicated configuration in order to help with effective
 driver_device = "/dev/ttyACM0";
 </pre>
 ;log_level
-: It is also possible to specify log_level for this daemon to override system setting as described in [[System configuration#Logging]]. 
+: It is also possible to specify log_level for this daemon to override system setting as described in [[System configuration#Logging]].
+;config_path
+: this parameter specify a path to a folder, that contain Z-Wave device configuration. Default folder is /usr/local/etc/openzwave/ or a config directory in OpenZWave library source. In theory it may be also in /etc/openzwave/ if the default system instalation is used (that does not use /usr/local/ prefix).
+<pre>
+config_path = "/usr/local/etc/openzwave/";
+</pre>
