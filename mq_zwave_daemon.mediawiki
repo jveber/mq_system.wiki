@@ -61,5 +61,5 @@ sensors = (
 ;value_id
 : or referred as ValueID is a unique identifyer of the value in OpenZWave. It is 64bit integer so it is necessary to add "L" after the hexadecimal value. This value can be found in output provided by [[mq_zwave_tool]].
 ; status
-: information abut the value - status means it is readable value and it's status if requested. Technically it is also possible to omit the status so the value will not be reported but it can be written by set.
+: information abut the value - status means it is readable value and it's status if requested. Technically it is also possible to omit the status so the value will not be reported by MQTT messages (status tree) but it can be written by set.
  
