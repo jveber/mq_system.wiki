@@ -68,4 +68,4 @@ sensors = (
 : this value specify how many seconds should pass between reports (max). Once this number passes the daemon issue through Z-Wave network a request for current value. This mostly leads to report of current value. So the value should be reported at least approximately ''refresh'' seconds.
 <blockquote>Care with refresh value because every refresh will lead to device awakening and higher device battery discharge.</blockquote>
 ;refresh_limit
-: this value specify how many seconds should pass between reports (min). It's purpose is to reduce the load of MQTT broker and connected daemons. Intermediate reported values are ignored by daemon. 
+: this value specify how many seconds should pass between reports (min). It's purpose is to reduce the load of MQTT broker and connected daemons. Intermediate reported values are ignored (discarded) by daemon. 
