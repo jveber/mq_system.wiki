@@ -66,4 +66,4 @@ sensors = (
 : information about the value - set means it is writeable value and it's value may be changed by ''set'' messages. Technically it is also possible to omit the set so the value can't be changed by MQTT but it still may be reported.
 ; refresh
 : this value specify how many seconds should pass between reports (max). Once this number passes the daemon issue through Z-Wave network a request for current value. This mostly leads to report of current value. So the value should be reported at least approximately ''refresh'' seconds.
-<code> Care with refresh value because every refresh may lead to device awakening and higher battery discharge.</code>
+<blockquote>Care with refresh value because every refresh may lead to device awakening and higher battery discharge.</blockquote>
