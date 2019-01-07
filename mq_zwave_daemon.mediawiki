@@ -73,3 +73,6 @@ sensors = (
 <blockquote>Care with refresh value because every refresh will lead to device awakening & device battery discharge.</blockquote>
 ;refresh_limit
 : this value specify how many seconds should pass between reports (min). It's purpose is to reduce the load of MQTT broker and connected daemons. Intermediate reported values are ignored (discarded) by daemon. 
+== Deamon Operation ==
+Values are reported by deamon using configuration settings and also type of value as reffered by Z-Wave. OpenZWave also allow some automatic value conversions thus the value ''set''ting may be a bit flexible.
+OpenZWave logging is redirected to default MQ_System logging interface with setting ''Alert'', this should include everyting interesting for application. So any interesting behaviour inside Z-Wave should be visible inside MQ_System log. If anyone wants to see more detail of the OpenZWave log it must be changed in daemon source code. 
