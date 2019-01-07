@@ -1,1 +1,2 @@
 = Basic Code Rules =
+Well even though i do not stricly follow them, I' trying to follow [https://google.github.io/styleguide/cppguide.html] 
