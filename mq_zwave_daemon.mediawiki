@@ -61,7 +61,7 @@ sensors = (
 ;name
 : string that identify a sensor. Sensor may by composed by one or more '''values''' that are identified by ''value_id''s.
 ;values
-: an array of value definitions.
+: an array of value definitions. Every definition must contain ''value_id'' and may contain ''set'', ''status'', ''refresh'' and ''refresh_limit''.
 ;value_id
 : or referred as ValueID is a unique identifyer of the value in OpenZWave. It is 64bit integer so it is necessary to add "L" after the hexadecimal value. This value can be found in output provided by [[mq_zwave_tool]].
 ; status
