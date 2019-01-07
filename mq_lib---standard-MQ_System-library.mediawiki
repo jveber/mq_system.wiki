@@ -1,0 +1,11 @@
+Standard library is used by all modules in this repository. It provides a stub and basic functionality used by all modules.
+
+It contain a sequence of operations described below: 
+# logging setup and basic configuration
+# daemonize
+# handler for termination
+# load system configuration
+# connect mqtt
+The process is running during basic module (daemon) construction.
+
+It may throw ''runtime_expection'' (with fail description) if something goes really wrong (critical error) thus developer using it should catch & report it (using logger). Of course exception terminates the module.
