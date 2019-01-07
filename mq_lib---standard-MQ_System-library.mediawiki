@@ -6,8 +6,8 @@ It contain a sequence of operations described below:
 # setup handler for appliation termination (SIGTERM);
 # load system configuration (using libconfig++);
 # depending on configuration setup db & file logging;
-# connect mqtt;
-# setup mqtt logging.
+# connect MQTT;
+# setup MQTT logging.
 The process is running during basic module (daemon) construction.
 
 It may throw ''runtime_expection'' (with fail description) if something goes really wrong (critical error) thus developer using it should catch & report it (using logger). Of course exception terminates the module.
