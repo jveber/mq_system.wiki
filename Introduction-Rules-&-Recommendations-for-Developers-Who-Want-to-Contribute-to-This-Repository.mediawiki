@@ -1,2 +1,2 @@
 = Basic Code Rules =
-Well even though i do not stricly follow them, I' trying to follow [https://google.github.io/styleguide/cppguide.html] 
+Code should follow most of the rules introduced by Google for it's C++ projects [https://google.github.io/styleguide/cppguide.html]. I do not require strict folow of the rules   
