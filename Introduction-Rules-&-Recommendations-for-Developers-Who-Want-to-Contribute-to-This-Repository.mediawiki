@@ -8,7 +8,7 @@ As part of this project, I plan to maintain and develop the modules I use (some 
 
 Contributing to the project means designing modifications to the existing modules in this project. If you want to design / add new modules (daemons), please follow [[Rules & Recommendations for developers of additional modules]]
 
-If you want to contribute you are supposed to study current code purpose modifications review and test the result and than post it to the project for my review & inclusion. 
+If you want to contribute you are supposed to study current code purpose modifications review and test the result and than post it to the project for my review & inclusion (pull request). 
 = For Users =
 As a user you are free to investigate & post any issues you encountered while using the code - for that use project issue tracker.
 
