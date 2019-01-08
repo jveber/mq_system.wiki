@@ -77,9 +77,10 @@ sensors = (
 Values are reported by deamon using configuration settings and also type of value as reffered by Z-Wave. OpenZWave also allow some automatic value conversions thus the value ''set''ting may be a bit flexible.
 
 OpenZWave logging is redirected to default MQ_System logging interface with setting ''Alert'', this should include everyting interesting for application. So any interesting behaviour inside Z-Wave should be visible inside MQ_System log. If anyone wants to see more detail of the OpenZWave log it must be changed in daemon source code. 
+= Operation Notes =
 == Note on button (Central Scene) ==
-In Z-Wave the buttons are no designed as on-off switches but they often do "scene switching" using Central Scene commands. The littpe problem with this is in OpenZWave that does not fully support Central Secene yet. However ther is a solution for current version.
-To support central scene command you must edit config (/etc/mq_system/zwcfg*.xml) this way:
+In Z-Wave the buttons are not designed as on-off switches but they often do "scene switching" using Central Scene Commands. The little problem with this is - that OpenZWave does not fully support Central Secene Command yet; however there is a solution (manual) for current version.
+To support Central Scene Command (to make it reported by daemon) you must edit config file (default /etc/mq_system/zwcfg*.xml) this way:
 <pre>
 <CommandClass id="91" name="COMMAND_CLASS_CENTRAL_SCENE" version="1" request_flags="4" innif="true" scenecount="0">
  <Instance index="1" />
