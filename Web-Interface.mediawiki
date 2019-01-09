@@ -1,3 +1,8 @@
 = Basic Design =
 Technically the web interface is based on normal Web server (Apache, Nginx..), PHP, SQLite, JS, and WebSockets.
- 
+
+It is able to (display) work with data collected in database by [[mq_db_daemon]] and also db and MQTT logs provided by logging system (all daemons).
+
+Thanks to WebSocket and JS it is also able to work interactively.
+= Technology =
+The web application is using framework [https://nette.org/ Nette]. And it is (right now) "one-page" AJAX application.
