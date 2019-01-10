@@ -1,6 +1,8 @@
 = Basic Design =
 Technically the web interface is based on normal Web server (Apache, Nginx..), PHP, SQLite, JS, and WebSockets.
 
+[[https://github.com/jveber/mq_system/blob/master/WebInterface.png]]
+
 It is able to (display) work with data collected in database by [[mq_db_daemon]] and also db and MQTT logs provided by logging system (all daemons).
 
 Thanks to WebSocket and JS it is also able to work interactively.
