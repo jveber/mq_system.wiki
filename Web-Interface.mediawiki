@@ -8,3 +8,7 @@ It is able to (display) work with data collected in database by [[mq_db_daemon]]
 Thanks to WebSocket and JS it is also able to work interactively.
 = Technology =
 The web application is using framework [https://nette.org/ Nette]. And it is (right now) "one-page" AJAX application.
+
+Graphs are based on data loaded from SQLite database produced by [[mq_db_daemon]] and the visual is produced by Google Charts scripts [https://developers.google.com/chart/].
+
+Latest values may be loaded also from SQLite database; however there's a script, that allows active data pushing using WS 
