@@ -51,6 +51,6 @@ I'm not a web designer just programmer. I don't care much how it looks like (jus
 
 I accept any design proposals. I plan to add some configuration settings that would allow Web Interface skinning (using CSS).
 
-Localization is for now only English. I plan to alow more localization settings; however I cand do only few languages I know and the other must be prepared by other people. Right now it is not even possible to add localization because the functionality is not supported by application. 
+Localization is for now only English. I plan to alow more localization settings; however I can add only few languages I know and the other must be prepared by other people. Right now it is not even possible to add localization because the functionality is not supported by application (but it is by framework). 
 
  
