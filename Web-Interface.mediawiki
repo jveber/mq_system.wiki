@@ -47,4 +47,10 @@ WS client is JS based [https://www.eclipse.org/paho/clients/js/ PahoMQTT (Js)].
 The content of the WS data is same as the MQTT data tramsintted between daemons.
 
 = Localization & Design =
-I'm not a web designer just programmer. I don't care much how it looks like (just how it works) so the Web Interface is now austere - no fancy pictures no fancy colors. Just black & white + text. Well Graphs are kind of pictures but that is their essence.   
+I'm not a web designer just programmer. I don't care much how it looks like (just how it works) so the Web Interface is now austere - no fancy pictures no fancy colors. Just black & white + text.
+
+I accept any design proposals. I plan to add some configuration settings that would allow Web Interface skinning (using CSS).
+
+Localization is for now only English. I plan to alow more localization settings; however I cand do only few languages I know and the other must be prepared by other people. Right now it is not even possible to add localization because the functionality is not supported by application. 
+
+ 
