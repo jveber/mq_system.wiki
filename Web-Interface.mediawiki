@@ -46,5 +46,5 @@ WS client is JS based [https://www.eclipse.org/paho/clients/js/ PahoMQTT (Js)].
 
 The content of the WS data is same as the MQTT data tramsintted between daemons.
 
-= Localization & Desing =
-I'm not a web designer. I thruth I don't care much how it looks like so the Web Interface is now austere - no fancy pictures no fancy colors. Just black & white + text. Well Graphs are kind of pictures but that is their essence.   
+= Localization & Design =
+I'm not a web designer just programmer. I don't care much how it looks like (just how it works) so the Web Interface is now austere - no fancy pictures no fancy colors. Just black & white + text. Well Graphs are kind of pictures but that is their essence.   
