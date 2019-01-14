@@ -21,7 +21,7 @@ Technically it requires DB so [[mq_db_daemon]] should be used at least to constr
 == WebSockets ==
 WebSockets are not used soo often in Web applications however it is often part of MQTT broker (eg. Mosquitto) so you need to build & configure your MQTT broker with WS support. I used WS proxy by Web server for actual communication. This allow WS tunneling over HTTP(S). Avoid using other ports that may be blocked.
 
-I'm using nginx so I needed to add few lines to the config to proxy WS.
+I'm using Nginx so I needed to add few lines to the config to proxy WS.
 <pre>
 http {
    ...
@@ -40,3 +40,4 @@ http {
     }
 }
 </pre>
+This way the ws is available on http(s)://{hostname}/ws/. It is also possible to make similar configuration on Apache but this someone else must describe. 
