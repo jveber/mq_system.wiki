@@ -17,3 +17,26 @@ Graphs are based on data loaded from SQLite database produced by [[mq_db_daemon]
 Latest value display may be loaded also from SQLite database; however there's a script, that allows active data pushing using WS.
 
 Technically it requires DB so [[mq_db_daemon]] should be used at least to construct database tables (even empty) so the db files would exist.
+
+== WebSockets ==
+WebSockets are not used soo often in Web applications however it is often part of MQTT broker (eg. Mosquitto) so you need to build & configure your MQTT broker with WS support. I used WS proxy by Web server for actual communication. This allow WS tunneling over HTTP(S). Avoid using other ports that may be blocked.
+
+I'm using nginx so I needed to add few lines to the config to proxy WS.
+<pre>
+http {
+   ...
+    upstream websocket {
+        server 127.0.0.1:5000;
+    }
+    ...
+    server {
+        ...
+        location /ws {
+            proxy_pass http://websocket;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+        }
+    }
+}
+</pre>
