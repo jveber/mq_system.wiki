@@ -1,14 +1,19 @@
 = Basic Design =
-Technically the web interface is based on normal Web server (Apache, Nginx..), PHP, SQLite, JS, and WebSockets.
+Technically the Web Interface is Web application written in PHP & JS.
+
+It requires normal Web server (Apache, Nginx..), PHP, SQLite, JS, and WebSockets.
 
 [[https://github.com/jveber/mq_system/blob/master/WebInterface.png]]
 
-It is able to (display) work with data collected in database by [[mq_db_daemon]] and also db and MQTT logs provided by logging system (all daemons).
+It is able to (display) work with data collected in database by [[mq_db_daemon]] and current data stream from MQTT. 
+IT also work with log system (db & MQTT) by all daemons (that have db and/or MQTT logging enabled).
 
-Thanks to WebSocket and JS it is also able to work interactively.
+Thanks to WebSocket and JS it is able to work interactively displaying current values and logs.
 = Technology =
-The web application is using framework [https://nette.org/ Nette]. And it is (right now) "one-page" AJAX application.
+The application is using framework [https://nette.org/ Nette]. And it is (right now) "one-page" AJAX application.
 
 Graphs are based on data loaded from SQLite database produced by [[mq_db_daemon]] and the visual is produced by Google Charts scripts [https://developers.google.com/chart/].
 
-Latest values may be loaded also from SQLite database; however there's a script, that allows active data pushing using WS 
+Latest value display may be loaded also from SQLite database; however there's a script, that allows active data pushing using WS.
+
+Technically it requires DB so [[mq_db_daemon]] should be used at least to construct database tables (even empty) so the db files would exist.
