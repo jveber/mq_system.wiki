@@ -10,7 +10,7 @@ IT also work with log system (db & MQTT) by all daemons (that have db and/or MQT
 
 Thanks to WebSocket and JS it is able to work interactively displaying current values and logs.
 = Technology =
-The application is using framework [https://nette.org/ Nette]. And it is (right now) "one-page" AJAX application.
+The application is using framework [https://nette.org/ Nette]. And it is (right now) "one-page" AJAX application using JQuery (3.3.1) for interactive scripting.
 
 Graphs are based on data loaded from SQLite database produced by [[mq_db_daemon]] and the visual is produced by Google Charts scripts [https://developers.google.com/chart/].
 
@@ -40,4 +40,9 @@ http {
     }
 }
 </pre>
-This way the ws is available on http(s)://{hostname}/ws/. It is also possible to make similar configuration on Apache but this someone else must describe. 
+This way the ws is available on http(s)://{hostname}/ws/. It is also possible to make similar configuration on Apache. 
+
+WS client is JS based [https://www.eclipse.org/paho/clients/js/ PahoMQTT (Js)].
+
+The content of the WS data is same as the MQTT data tramsintted between daemons.
+
