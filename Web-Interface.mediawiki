@@ -51,6 +51,54 @@ I'm not a web designer just programmer. I don't care much how it looks like (jus
 
 I accept any design proposals. I plan to add some configuration settings that would allow Web Interface skinning (using CSS).
 
-Localization is for now only English. I plan to alow more localization settings; however I can add only few languages I know and the other must be prepared by other people. Right now it is not even possible to add localization because the functionality is not supported by application (but it is by framework). 
+Localization is for now only English. I plan to alow more localization settings; however I can add only few languages I know and the other must be prepared by other people. Right now it is partly prepared for localization but it needs some more work. Functionality is supported by application (by framework) but localization class is not filled and also localization texts are not prepared. 
 
- 
+= Configuration =
+Basic configuration is done using basic framework config file (app/config/config.neon).
+<pre>
+php:
+    date.timezone: Europe/Prague
+
+database:
+    database:
+        dsn: 'sqlite:/var/db/mq_system.db'
+        debugger: true
+        explain: true
+        autowired: true
+    log:
+        dsn: 'sqlite:/var/db/mq_log.db'
+        debugger: true
+        explain: true
+    script:
+        dsn: 'sqlite:/var/db/mq_exe_system.db'
+        debugger: true
+        explain: true
+
+security:
+    users:
+        jvr: 4871472f836677b293cc7922d2f9f2d457fd57e2c7c982fca2269417d92f557e0e5a3708efd8c968c218719e53e7e1c580003559f9e28d80654a3c576c50ca45
+
+application:
+    errorPresenter: Error
+    mapping:
+        *: App\Presenters\*Presenter
+
+session:
+    expiration: 14 days
+
+services:
+    router: App\RouterFactory::createRouter
+    - App\Presenters\HomepagePresenter(@database.database.context, @database.log.context, @database.script.context)
+    - App\Presenters\ExePresenter(@database.script.context, @database.log.context)
+
+extensions:
+    tbDatePicker: RadekDostal\NetteComponents\DateTimePicker\DateTimePicker\DI\DateTimePickerExtension
+</pre>
+It may be necessary to change some settings:
+; dsn
+: path to databases (if you use some custom paths).
+; users
+: to define authentization settings first is username and second is hash. Hash is visible in application if you type wrong (unknown) password.
+; date.timezone
+: used internally by php to identify timezone you are in.
+This is all I expect someone may change in config.
