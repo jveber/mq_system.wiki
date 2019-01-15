@@ -98,7 +98,7 @@ It may be necessary to change some settings:
 ; dsn
 : path to databases (if you use some custom paths).
 ; users
-: to define authentization settings first is username and second is hash. Hash is visible in application if you type wrong (unknown) password in sign-in page.
+: to define authentization settings first is username and second is hash. Hash is visible in application if you type wrong (unknown) password in sign-in page. There may be more than one user ofc.
 ; date.timezone
 : used internally by php to identify timezone you are in.
 This is all I expect someone may change in config.
