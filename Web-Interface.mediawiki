@@ -105,6 +105,8 @@ This is all I expect someone may change in config.
 == Other application files ==
 You may also customize other files. Technically application uses only few files.
 
-Main php file (page): ''app/presenters/HomepagePresenter.php'' and sign-in presenter: ''app/presenters/SignPresenter.php''.
-Main template file (page): ''app/presenters/templates/Homepage/default.latte'' and also sign-in template: ''app/presenters/templates/Sign/in.latte''
+Main php file (page): ''app/presenters/HomepagePresenter.php'' and sign-in presenter: ''app/presenters/SignPresenter.php''. If you need to change how php works (model)
 
+Main template file (page): ''app/presenters/templates/Homepage/default.latte'' and also sign-in template: ''app/presenters/templates/Sign/in.latte'' If you need to change how js works (view)
+
+Rest of the application is a Framework (Nette) and some addons.
