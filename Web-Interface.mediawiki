@@ -98,7 +98,13 @@ It may be necessary to change some settings:
 ; dsn
 : path to databases (if you use some custom paths).
 ; users
-: to define authentization settings first is username and second is hash. Hash is visible in application if you type wrong (unknown) password.
+: to define authentization settings first is username and second is hash. Hash is visible in application if you type wrong (unknown) password in sign-in page.
 ; date.timezone
 : used internally by php to identify timezone you are in.
 This is all I expect someone may change in config.
+== Other application files ==
+You may also customize other files. Technically application uses only few files.
+
+Main php file (page): ''app/presenters/HomepagePresenter.php'' and sign-in presenter: ''app/presenters/SignPresenter.php''.
+Main template file (page): ''app/presenters/templates/Homepage/default.latte'' and also sign-in template: ''app/presenters/templates/Sign/in.latte''
+
