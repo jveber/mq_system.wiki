@@ -11,3 +11,5 @@ It contain a sequence of operations described below:
 The process is running during basic module (daemon) construction.
 
 It may throw ''runtime_expection'' (with fail description) if something goes really wrong (critical error) thus developer using it should catch & report it (using logger). Of course exception terminates the module.
+
+In order to see a basic usage of the lib I reccomend you to see the source of the [[mq_dht_daemon]] as this is pretty simple program.
