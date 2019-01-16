@@ -115,4 +115,10 @@ The top of the page is filled with sensors (and currrent values). If the WebSock
 
 Under Sensors there is WebSocket status - it is designed to try to connect over the time (every 2 seconds) if it get's disconnected. 
 
-Under WebSocket status there is a "menu". This menu allows you to change the content of the rest of the page.
+Under WebSocket status there is a "menu". This menu allows you to change the content of the rest of the page. Menu items are:
+;Log 
+: to display logging results. Right now it displays last 200 messagees regardless severity.
+;Graph
+: to display Graphs. In order to display Graph you need to select apropriate value in sensor part (click hypertext link). By default (after click) app displays graph for last 24h; however it may be changed in the lower menu.
+;Exe
+: to display execution module [[mq_exe_daemon]] controll menu. It this "subpage" you may see all current scripts. You may reload all scripts in daemon. And you may also change, delete & create new scripts. In order to change the script just use the name (you want to change) of the script and fill the new content and click the "Add Script" button.
