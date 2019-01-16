@@ -110,3 +110,9 @@ Main php file (page): ''app/presenters/HomepagePresenter.php'' and sign-in prese
 Main template file (page): ''app/presenters/templates/Homepage/default.latte'' and also sign-in template: ''app/presenters/templates/Sign/in.latte'' If you need to change how js works (view)
 
 Rest of the application is a Framework (Nette) and some addons.
+= Interface =
+The top of the page is filled with sensors (and currrent values). If the WebSocket is connected values are constantly updated. Date format is kind of problematic here because the PHP is using server locale and JS part is using browser locale. At this point you may see a difference in formatting if theese locales are different.
+
+Under Sensors there is WebSocket status - it is designed to try to connect over the time (every 2 seconds) if it get's disconnected. 
+
+Under WebSocket status there is a "menu". This menu allows you to change the content of the rest of the page.
