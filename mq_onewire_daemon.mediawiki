@@ -5,6 +5,6 @@ This daemon allows the computer to controll the master device and also knows the
 
 Daemon uses a library [https://os.mbed.com/teams/Maxim-Integrated/code/MaximInterface/ MaximInterface] from Maxim Integrated Products, Inc. with minor changes (required for project integration) & bug-fixes. It contain basic drivers for some 1-Wire devices.
 
-From my point of view I have 1-Wire configuration: I2C connected master (DS2482-100) and temperature sensors (DS18B20). That is all I have thus this is the only configuration already tested & proved to work with this daemon. However library supports much more - you may look to the code. And it also support other master connection options - SPI, USB. But since I got no such HW I'm not motivated to program additonal functionality and also I have no way to test if it works.
+From my point of view I have 1-Wire configuration: I2C connected master (DS2482-100) and temperature sensors (DS18B20). That is all I have thus this is the only configuration already supported & tested by this daemon. Let's stress that this is the most common configuration. However library supports much more - you may look to the code. And it also support other master connection options - SPI, USB. But since I got no such HW I'm not motivated to develop additonal functionality and also I have no way to test if it works.
 
 
