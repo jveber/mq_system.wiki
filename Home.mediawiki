@@ -48,6 +48,7 @@ Right now it is ready for skilled ideally Unix/Linux user who knows at least how
 ** [[ mq_exe_daemon ]]
 ** [[ mq_zwave_daemon ]]
 ** [[ Web Interface ]]
+** [[ mq_onewire_daemon ]]
 == Developer documentation ==
 * [[Rules & Recommendations for developers of additional modules]]
 * [[Introduction Rules & Recommendations for Developers Who Want to Contribute to This Repository]]
