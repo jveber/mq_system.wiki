@@ -1,0 +1,5 @@
+= What is 1-Wire =
+1-Wire is a device communications bus system designed by Dallas Semiconductor Corp. that provides low-speed  data, signaling, and power over a single conductor. It is typically used to communicate with small inexpensive devices such as digital thermometers and weather instruments.
+= Daemon description =
+This daemon allows the computer to controll the master device and also knows the 1-Wire protocol in order to communicate with some commonly used slave devices.
+From my point of view I have some configuration I2C connected master and temperature sensors. That is all I have thus the only configuration already tested & proved to work with this daemon.
