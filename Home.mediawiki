@@ -39,6 +39,8 @@ So the target adience is not (yet) BFU that install some software and just see e
 Right now it is ready for skilled ideally Unix/Linux user who knows at least how to write something into comfiguration files and who is willing to spend sime time resolving issues: looking into wiki here, into system documentation and maybe even looking into code sometimes.
 ----
 
+== Build it! ==
+* [[Compliation requirements]]
 == Want to know more about it? ==
 * [[Internal communication details]]
 * [[System configuration]]
