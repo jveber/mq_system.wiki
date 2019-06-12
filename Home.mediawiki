@@ -23,7 +23,7 @@ This means for contributing developers an advantage because they do not need to 
 [[https://github.com/jveber/mq_system/blob/master/mq_system_diagram.png]]
 
 == Basic Design ==
-Basic functionality of the solution is handled by standard widely used server - MQTT broker. You may choose broker you want - I use Mosquitto. Of course non-working MQTT broker is a big problem, because inter-module communication is vital and without it the most of the modules are not able to fulfill it's purpose. So the MQTT broker is kind of functionality bottleneck so you need to pick some reliable broker (server). 
+Basic functionality of the solution is handled by standard widely used server - MQTT broker. Technically it is possible to choose broker you want but I implemented bindings for Mosquitto. Of course non-working MQTT broker is a big problem (it is SPoF), because inter-module communication is vital and without it the most of the modules are not able to fulfill it's purpose. But there is a way to add additional/another way for microservice intercommunication - additional broker and using two of them; another type of broker REST/Kafka...). 
 
 The rest of the MQ System is expandable. Of course every crashed part means problem, because you lack it's functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you can't work with devices of that module, but you may use other devices without problem.
 
@@ -32,7 +32,7 @@ MQ System is not for everyone.
 
 First of all if you are using the only type of sensors for example Z-Wave, you shoud use some specialized system for this kind of sensors and you do not need something like MQ System. MQ System is for people who got more sensor systems and they need to make them all work together.
 
-It is highly configurable but the overall complexity and lack of working installer scripts makes the system kind of hard to install and configure. As I mentined above it is not one program that you just execute and you see everything working.
+It is highly configurable but the overall complexity and makes the system hard to install and configure (especially on unsupported platforms). As I mentined above it is not one program that you just execute and you see everything working. You need to configure and run multiple programs and make them all working together.
 
 So the target adience is not (yet) BFU that install some software and just see everything working or click something in graphic interface to see everything working... 
 
