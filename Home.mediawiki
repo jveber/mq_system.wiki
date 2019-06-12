@@ -1,5 +1,5 @@
 == Basic description ==
-MQ System is miroservice based home automation system using on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single (monolitic) application but a set of applications (modules or microservices if you want).
+MQ System is microservice based home automation system using on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single (monolitic) application but a set of applications (modules or microservices if you want).
 
 == The Goal ==
 I own little Raspberry Pi and also a lot of different devices connected to this piece of hardware. Of course there are a lot of home automation solutions using "monolitic system" that handle everything but using such systems limit you (not all sensors are available) and also some sensors are really expensive for some kind of controller. So I got lot of different sensors using heterogenous communication systems. But I need to make this all working together...
