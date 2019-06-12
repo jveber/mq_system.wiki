@@ -1,23 +1,23 @@
 == Basic description ==
-MQ System is a home automation system based on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single application but a set of applications (modules or servers if you want).
+MQ System is miroservice based home automation system using on MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus it's not a single (monolitic) application but a set of applications (modules or microservices if you want).
 
 == The Goal ==
-I own little Raspberry Pi and also a lot of different devices connected to this piece of hardware. Of course there are a lot of home automation solutions using one "system" that handle everything but using such systems limit you (not all sensors are available) and also some sensors are really expensive for some kind of controller. So I got lot of different sensors using heterogenous communication systems. But I need to make this all working together...
+I own little Raspberry Pi and also a lot of different devices connected to this piece of hardware. Of course there are a lot of home automation solutions using "monolitic system" that handle everything but using such systems limit you (not all sensors are available) and also some sensors are really expensive for some kind of controller. So I got lot of different sensors using heterogenous communication systems. But I need to make this all working together...
 
 At a time when I was thinking about / choosing an open source home automation system I came across and tried some existing solutions (Domticz, HomeAssistant and some other). Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was either very difficult, and/or it affected the rest of the functional solution by crash or stall.
 
-I lacked a solution that would be very transparent, scalable, extensible and stable. And solution that would give me some controll over the system to see what the f**k is happening inside the system. That's why I have designed & developed the MQ System.
+I lacked a solution that would be very transparent, scalable, extensible and stable. And solution that would give me  controll over the system to see what the f**k is happening inside the system. That's why I have designed & developed the MQ System.
 
 MQ System is supposed to be:
-* transparent (you may track to some degree what is going on), 
-* scalable (it is process based and it may be distributed over the network so there is pretty high potential for scalability if needed),
+* transparent (you may track to high degree what is going on), 
+* scalable (it is microservice based and it may be distributed over the network so there is pretty high potential for scalability if needed),
 * extensible (it is easy to add another driver - anyone with some programming skill should be able to do it),
-* universal (it is possible to add any functionality you need),
-* stable (one unstable part does not affect the rest of the system).
+* universal (it is possible to add any functionality you need - just add/modify existing microservice),
+* stable (one crushed/freezed part does not affect the rest of the system).
 
-The MQ System is composed of small narrowly focused programs that does only small fraction of fuctionality as best as it can. The approach is similar to the basic idea of unix programs/tools.
+The MQ System is composed of small narrowly focused programs that does only small fraction of fuctionality as best as it can. Microservice architecture is nowadays popular and also it is relatively good for home automation task.
 
-This means for contributing developers an advantage because they do not need to build additional part of complex program, that is ruled by another developer who sets the rules for coding and also sometimes forgets to metion some :). They simply can develop their code their way (in their language and comletly separately from the rest of the system. They just need to follow some basic rules to make it all working together. There is also minimal chance of affecting the rest of the system by unstable driver.
+This means for contributing developers an advantage because they do not need to build additional part of complex program, that is ruled by another developer who sets the rules for coding and also sometimes forgets to mention some :). They can simply develop their code their way (in their language and comletly separately from the rest of the system. They just need to follow basic rules if they want to make it all working together. There is a minimal chance of affecting the rest of the system by unstable microservice.
 
 == Scheme ==
 [[https://github.com/jveber/mq_system/blob/master/mq_system_diagram.png]]
