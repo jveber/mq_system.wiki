@@ -11,4 +11,5 @@ Right now there are additional libraries "branded" with MQ_System, that are "ext
 
 = Installation =
 cmake install
+
 cmake uninstall (should remove all installend/created files from OS)
