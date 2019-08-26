@@ -6,6 +6,8 @@ CMake build/install script is quite sophisticated so it is able to detect necess
 == OpenZWave ==
 If you wish to build also an OpenZWave module the compliation supports it. You need to download your own copy of OpenZwave library from [http://openzwave.com/downloads/] or snapshot from [https://github.com/OpenZWave/open-zwave] and build+install it separately in (project root)/open-zwave directory. It must be installed also because the daemon expects configuration file in default instalation paths. Yet with some modification you might be able to avoid it. Also CMake is able to find openzawave header and binary library file in  (project root)/open-zwave.
 
+Version 1.4.x is supported and 1.6.x (will be soon).
+
 == Development Library ==
 It is necessary to have development packages of [https://github.com/json-c/json-c json-c]; [https://github.com/hyperrealm/libconfig libconfig++]; [https://github.com/eclipse/mosquitto mosquitto]; [https://sqlite.org/ sqlite3]. Well sqlite might not be necessary in the future but right now, it is the only database supported by MQ System so it is required.
 
