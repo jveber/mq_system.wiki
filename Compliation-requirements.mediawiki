@@ -3,6 +3,9 @@ In order to build the MQ_System you will need some SW tools.
 == CMAKE ==
 Well as the system is build using CMake you will need to install and use it. I recommend to create additional directory for example 'build' and run ''cmake ..'' inside it.
 CMake build/install script is quite sophisticated so it is able to detect necessary parts, configure & build everything possible and provides installation instructions to install compiled parts into the OS. Later you just need to enable them in the init system. 
+== OpenZWave ==
+If you wish to build also an OpenZWave module the compliation supports it. You need to download your own copy of OpenZwave library from [http://openzwave.com/downloads/] or snapshot from [https://github.com/OpenZWave/open-zwave] and build+install it separately in (project root)/open-zwave directory. It must be installed also because the daemon expects configuration file in default instalation paths. Yet with some modification you might be able to avoid it. Also CMake is able to find openzawave header and binary library file in  (project root)/open-zwave.
+
 == Development Library ==
 It is necessary to have development packages of [https://github.com/json-c/json-c json-c]; [https://github.com/hyperrealm/libconfig libconfig++]; [https://github.com/eclipse/mosquitto mosquitto]; [https://sqlite.org/ sqlite3]. Well sqlite might not be necessary in the future but right now, it is the only database supported by MQ System so it is required.
 
