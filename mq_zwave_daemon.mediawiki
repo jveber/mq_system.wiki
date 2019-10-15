@@ -3,11 +3,14 @@ Z-Wave is a wireless (800-900 MHz radio) communications protocol used primarily 
 
 This daemon is designed to allow support of Z-Wave network by MQ_System.
 = Prerequisites = 
-Z-Wave is pretty complicated and MQ_System is designed to be easy. So MQ_System can only work with existing Z-Wave network, but it contains no advanced controll and ability to set it up or modify it.
+Z-Wave is pretty complicated and MQ_System is designed to be easy. So MQ_System can only work with the existing Z-Wave network, but it contains no advanced control and ability to set it up or modify it.
 
-Thus additional software for Z-Wave management might be needed. I use [https://github.com/OpenZWave/open-zwave-control-panel OpenZwave Control Panel]. But any other SW might help too. The goal is to have working Z-Wave network before this deamon is started.
+Thus additional software for Z-Wave management might be needed. I use [https://github.com/OpenZWave/open-zwave-control-panel OpenZwave Control Panel]. But any other SW might help too. The goal is to have a working Z-Wave network before this deamon is started.
 
 MQ_System also provides tool [[ mq_zwave_tool ]] to help with Z-Wave scanning for further [[ mq_zwave_daemon ]] configuration (it is almost impossible to configure this daemon well without it).
+== Library ==
+Well, both 1.4 and 1.6 versions of OpenZwave are supported. Mostly I use the latest version from Github. 
+
 = Configuration = 
 Deamon supports pretty complicated configuration in order to help with effective MQTT channel load.
 ;driver_device
