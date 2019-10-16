@@ -1,15 +1,15 @@
 = For Developers =
 == Basic Code Rules ==
-Code should follow most of the rules introduced by Google for it's C++ projects [https://google.github.io/styleguide/cppguide.html]. 
+The code should follow most of the rules introduced by Google for its C++ projects [https://google.github.io/styleguide/cppguide.html]. 
 
-It is not necessary to follow all the rules (some are not appropriate), even so I will not describe this here, but it is advisable to keep certain conventions so that the code is "similar".
+It is not necessary to follow all the rules (some are not appropriate), even so, I will not describe this here, but it is advisable to keep certain conventions so that the code is "similar".
 
 As part of this project, I plan to maintain and develop the modules I use (some of which are key to the system).
 
-Contributing to the project means designing modifications to the existing modules in this project. If you want to design / add new modules (daemons), please follow [[Rules & Recommendations for developers of additional modules]]
+Contributing to the project means designing modifications to the existing modules in this project. If you want to design/add new modules (daemons), please follow [[Rules & Recommendations for developers of additional modules]]
 
-If you want to contribute you are supposed to study current code purpose modifications review and test the result and than post it to the project for my review & inclusion (pull request). 
+If you want to contribute you are supposed to study current code purpose modifications review and test the result and then post it to the project for my review & inclusion (pull request). 
 = For Users =
-As a user you are free to investigate & post any issues you encountered while using the code - for that use project issue tracker.
+As a user, you are free to investigate & post any issues you encountered while using the code - for that use project issue tracker.
 
 You may also contribute to Wiki (eg. add your experience with module usage).
