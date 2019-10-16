@@ -1,16 +1,15 @@
 = What is Z-Wave? =
-Z-Wave is a wireless (800-900 MHz radio) communications protocol used primarily for home automation. It is a mesh network using low-energy radio waves to communicate from appliance to appliance, allowing for wireless control of residential appliances and other devices, such as lighting control, security systems, thermostats, windows, locks, swimming pools and garage door openers.
+Z-Wave is wireless (800-900 MHz radio) communications protocol used primarily for home automation. It is a mesh network using low-energy radio waves to communicate from appliance to appliance, allowing for wireless control of residential appliances and other devices, such as lighting control, security systems, thermostats, windows, locks, swimming pools, and garage door openers.
 
-This daemon is designed to allow support of Z-Wave network by MQ_System.
+This daemon is designed to allow support of the Z-Wave network by MQ_System.
 = Prerequisites = 
 Z-Wave is pretty complicated and MQ_System is designed to be easy. So MQ_System can only work with the existing Z-Wave network, but it contains no advanced control and ability to set it up or modify it.
 
-Thus additional software for Z-Wave management might be needed. I use [https://github.com/OpenZWave/open-zwave-control-panel OpenZwave Control Panel]. But any other SW might help too. The goal is to have a working Z-Wave network before this deamon is started.
+Thus additional software for Z-Wave management might be needed. I use [https://github.com/OpenZWave/open-zwave-control-panel OpenZwave Control Panel]. But any other SW might help too. The goal is to have a working Z-Wave network before this daemon is started.
 
 MQ_System also provides tool [[ mq_zwave_tool ]] to help with Z-Wave scanning for further [[ mq_zwave_daemon ]] configuration (it is almost impossible to configure this daemon well without it).
 == Library ==
-Well, both 1.4 and 1.6 versions of OpenZwave are supported. Mostly I use the latest version from Github. 
-
+Well, both 1.4 and 1.6 versions of OpenZwave are supported. Mostly I use the latest version from Github. But in case of some major changes (e.g., 2.x) the comatibility may get broken. 
 = Configuration = 
 Deamon supports pretty complicated configuration in order to help with effective MQTT channel load.
 ;driver_device
@@ -61,28 +60,28 @@ sensors = (
             }
 ); 
 </pre>
-;name
-: string that identify a sensor. Sensor may by composed by one or more '''values''' that are identified by ''value_id''s.
-;values
+; name
+: a string that identifies a sensor. The sensor may be composed of one or more '''values''' that are identified by ''value_id''s.
+; values
 : an array of value definitions. Every definition must contain ''value_id'' and may contain ''set'', ''status'', ''refresh'' and ''refresh_limit''.
 ;value_id
-: or referred as ValueID is a unique identifyer of the value in OpenZWave. It is 64bit integer so it is necessary to add "L" after the hexadecimal value. This value can be found in output provided by [[mq_zwave_tool]].
+: or referred to as ValueID is a unique identifier of the value in OpenZWave. It is 64bit integer so it is necessary to add "L" after the hexadecimal value. This value can be found in the output provided by [[mq_zwave_tool]].
 ; status
 : information about the value - status means it is readable value and it's ''status'' is requested. Technically it is also possible to omit the status so the value will not be reported by MQTT messages (''status'' tree) but it can be written.
-;set
-: information about the value - set means it is writeable value and it's value may be changed by ''set'' messages. Technically it is also possible to omit the set so the value can't be changed by MQTT but it still may be reported.
+; set
+: information about the value - set means it is writeable value and its value may be changed by ''set'' messages. Technically it is also possible to omit the set so the value can't be changed by MQTT but it still may be reported.
 ; refresh
-: this value specify how many seconds should pass between reports (max). Once this number passes the daemon issue through Z-Wave network a request for current value. This mostly leads to report of current value. So the value should be reported at least approximately ''refresh'' seconds.
+: this value specifies how many seconds should pass between reports (max). Once this number passes the daemon issue through Z-Wave network a request for current value. This mostly leads to a report of current value. So the value should be reported at least approximately ''refresh'' seconds.
 <blockquote>Care with refresh value because every refresh will lead to device awakening & device battery discharge.</blockquote>
 ;refresh_limit
-: this value specify how many seconds should pass between reports (min). It's purpose is to reduce the load of MQTT broker and connected daemons. Intermediate reported values are ignored (discarded) by daemon. 
+: this value specifies how many seconds should pass between reports (min). Its purpose is to reduce the load of the MQTT broker and connected daemons. Intermediate reported values are ignored (discarded) by the daemon. 
 == Deamon Operation ==
-Values are reported by deamon using configuration settings and also type of value as reffered by Z-Wave. OpenZWave also allow some automatic value conversions thus the value ''set''ting may be a bit flexible.
+Values are reported by daemon using configuration settings and also a type of value as referred by Z-Wave. OpenZWave also allows some automatic value conversions thus the value ''setting'' may be a bit flexible.
 
-OpenZWave logging is redirected to default MQ_System logging interface with setting ''Alert'', this should include everyting interesting for application. So any interesting behaviour inside Z-Wave should be visible inside MQ_System log. If anyone wants to see more detail of the OpenZWave log it must be changed in daemon source code. 
+OpenZWave logging is redirected to the default MQ_System logging interface with setting ''Alert'', this should include everything interesting for application. So any interesting behavior inside Z-Wave should be visible inside the MQ_System log. If anyone wants to see more detail of the OpenZWave log it must be changed in daemon source code. 
 = Operation Notes =
 == Note on button (Central Scene) ==
-In Z-Wave the buttons are not designed as on-off switches but they often do "scene switching" using Central Scene Commands. The little problem with this is - that OpenZWave does not fully support Central Secene Command yet; however there is a solution (manual) for current version.
+In Z-Wave, the buttons are not designed as on-off switches but they often do "scene switching" using Central Scene Commands. The little problem with this is - that OpenZWave does not fully support Central Scene Command yet; however, there is a solution (manual) for 1.4 version.
 To support Central Scene Command (to make it reported by daemon) you must edit config file (default /etc/mq_system/zwcfg*.xml) this way:
 <pre>
 <CommandClass id="91" name="COMMAND_CLASS_CENTRAL_SCENE" version="1" request_flags="4" innif="true" scenecount="0">
