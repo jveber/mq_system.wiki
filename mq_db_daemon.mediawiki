@@ -1,17 +1,17 @@
 == What does DB daemon ==
-The purpose of database daemon is to presitently & effectively store sensor data in order to be able to work with history of measurements. Right now there is only one database interface and it's [https://www.sqlite.org/ SQLite].
+The purpose of database daemon is to persistently & effectively store sensor data in order to be able to work with the history of measurements. Right now there is only one database interface and it's [https://www.sqlite.org/ SQLite].
 
 === Why SQLite ===
-SQLite seems to be sufficent database for this type of application - we got only one writer (this db daemon) and few readers (multiuser WebUI but with few actual users; maybe Exe daemon in future). Also the database is used in a really simple way - request only set of data, add record,... such operations are handeld by SQLite wihtout any problem. Right now I'n not sure if support for another DB is necessary.   
+SQLite seems to be sufficient database for this type of application - we got only one writer (this db daemon) and few readers (multiuser WebUI but with few actual users; maybe Exe daemon in future). Also, the database is used in a really simple way - request only set of data, add a record,... such operations are handled by SQLite without any problem. Right now I'm not sure if support for another DB is necessary.   
 
 == Database Tables Description ==
 [[https://github.com/jveber/mq_system/blob/master/database_schema.png]]
 
-Tables are designed the way to save space in the database. The tables that contain measured values are only '''valreal''' and '''valbool'''. Tehchnically right now we fully support only storing real values with almost prepared (but not well tested) support for booleans. Other types are not supported at all.
+Tables are designed the way to save space in the database. The tables that contain measured values are only '''valreal''' and '''valbool'''. Technically right now we fully support only storing real values with almost prepared (but not well tested) support for booleans. Other types are not supported at all.
 
-Table valsensor (name may change) is there only (a VIEW - but using TABLE) for WebUI as it references (contains) only latest values for all sensor:value pairs to be able to project them in the UI without complicated (time-eating) search in valreal. Values in this table are automatically rewritten by every INSERT to valreal using TRIGGER. There is no alternative (this type of view) VIEW for ''valbool'' rigt now since the support for booleans in UI is not yet tuned.     
+Table valsensor (name may change) is there only (a VIEW - but using TABLE) for WebUI as it references (contains) only the latest values for all sensor:value pairs to be able to project them in the UI without complicated (time-eating) search in valreal. Values in this table are automatically rewritten by every INSERT to valreal using TRIGGER. There is no alternative (this type of view) VIEW for ''valbool'' right now since the support for booleans in UI is not yet tuned.     
 == Daemon Configuration ==
-Deamon supports pretty complicated configuration in order to help with effective storage. Thanks to extended configuration options it is possible to reduce database size significantly. 
+Deamon supports a pretty complicated configuration in order to help with effective storage. Thanks to extended configuration options it is possible to reduce database size significantly. 
 
 ;uri
 : this parameter specify where to store database file (SqLite store the database in a single file defined by this path). 
@@ -49,20 +49,20 @@ db = (
         );
     },
 </pre>
-So db contain an array of monitored sensors. Values of sensors that are not listed in this list are ignored by this daemon thus are not stored in database.
-;name
-: name is the MQTT name of the sensor - mostly defined in configuration of the daemon that provides values.
-;values
-: is an array of monitored values and also setting how the values are stored in the database. Any sensor may report more than one value (that is defined in MQ_System communication [[Internal communication details]]). Every elemnt of the array values contain value definition:
-;name
-: is the name of the value (this is mostly predefined name by the deamon that report the values). This is the only required member of the object.
-;precision
-: precision is optional parameter and is designated to reduce number of records in database because if the (absolute) value change is less than defined value it is not stored to database. (double type)
-;interval
-: interval is also optional parameter and is designated to reduce number of records in database because values that arrive sooner than in defined value of interval (in seconds) is not recorded to database. (double type)   
-;averaging
-: averaging is also optional parameter and is designated to improve the precision of measurement by computing the average value over the time. It is good to combine it with interval (because the value is computed over defined interval) and also with precision (because the value is not influenced by short peaks). (bool type)
+So db contain an array of monitored sensors. The values of sensors that are not listed in this list are ignored by this daemon thus are not stored in the database.
+; name
+: name is the MQTT name of the sensor - mostly defined in the configuration of the daemon that provides values.
+; values
+: is an array of monitored values and also sets how the values are stored in the database. Any sensor may report more than one value (that is defined in MQ_System communication [[Internal communication details]]). Every element of the array values contains value definition:
+; name
+: is the name of the value (this is mostly predefined name by the daemon that reports the values). This is the only required member of the object.
+; precision
+: precision is an optional parameter and is designated to reduce the number of records in the database because if the (absolute) value change is less than defined value it is not stored in the database. (double type)
+; interval
+: interval is also an optional parameter and is designated to reduce the number of records in the database because values that arrive sooner than in the defined value of interval (in seconds) are not recorded to the database. (double type)   
+; averaging
+: averaging is also an optional parameter and is designated to improve the precision of measurement by computing the average value over time. It is good to combine it with interval (because the value is computed over a defined interval) and also with precision (because the value is not influenced by short peaks). (bool type)
 
 ;log_level
-: It is also possible to specify ''log_level'' for this daemon to override system setting as described in [[System configuration#Logging]]. 
+: It is also possible to specify ''log_level'' for this daemon to override system settings as described in [[System configuration#Logging]]. 
 
