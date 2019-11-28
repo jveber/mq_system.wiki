@@ -2,42 +2,42 @@
 MQ System is a microservice-based home automation system using MQTT protocol communication. The basic idea is the use of a unified communication interface (MQTT) and the strategy of divide and conquer. Thus, it is not a single (monolithic) application but a set of applications (modules or microservices if you want).
 
 == The Goal ==
-I own little Raspberry Pi and many different devices connected to this piece of hardware. Of course, there are many home automation solutions using a "monolithic system" that handle everything but using such systems limit you (not all sensors are available) and also some sensors are really expensive for some kind of controller. Therefore, I got a lot of different sensors using heterogeneous communication systems. Nevertheless, I needed to make this all working together...
+I own little Raspberry Pi and many different devices connected to this piece of hardware. Of course, there are many home automation solutions using a "monolithic system" that handles everything, but using such systems limit you (not all sensors are available), and also some sensors are costly for some kind of controller. Therefore, I got a lot of different sensors using heterogeneous communication systems. Nevertheless, I needed to make this all working together.
 
-At a time when I was thinking about / choosing an open-source home automation system, I came across and tried some existing solutions (Domticz, HomeAssistant and some other). Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was either very difficult and/or it affected the rest of the functional solution by crash or freeze.
+At a time when I was thinking about / choosing an open-source home automation system, I came across and tried some existing solutions (Domticz, HomeAssistant, OpenHab, and some other). Often these are monolithic solutions of one relatively complicated program resolving everything. Unfortunately, if I tried to modify these solutions and add another sensor I needed, it was very difficult or it affected the rest of the functional solution by crash or freeze.
 
-I lacked a solution that would be very transparent, scalable, extensible and stable. Moreover, a solution that would give me control over the system to see what the f**k is happening inside the system. That is why I have designed & developed the MQ System.
+I lacked a solution that would be very transparent, scalable, extensible, and stable. Moreover, a solution that would give me control over the system to see what the f**k is happening inside the system. That is why I have designed & developed the MQ System.
 
 MQ System is supposed to be:
 * transparent (you may track to a high degree what is going on), 
-* scalable (it is microservice-based and it may be distributed over the network so there is a pretty high potential for scalability if needed),
+* scalable (it is microservice-based, and it may be distributed over the network, so there is a pretty high potential for scalability if needed),
 * extensible (it is easy to add another driver - anyone with some programming skill should be able to do it),
-* universal (it is possible to add any functionality you need - just add/modify existing microservice),
+* universal (it is possible to add any functionality you need - add/modify existing microservice),
 * stable (one crushed/frozen part does not affect the rest of the system).
 
-The MQ System is composed of small narrowly focused programs that do only a small fraction of functionality as best as it can. Microservice architecture is nowadays popular and it is relatively good for home automation tasks.
+The MQ System is composed of small, narrowly focused programs that do only a tiny fraction of functionality as best as it can. Microservice architecture is nowadays popular, and it is suitable for home automation tasks.
 
-This means for contributing developers an advantage because they do not need to build an additional part of a complex program that is ruled by another developer who sets the rules for coding and sometimes forgets to mention some :). They can simply develop their code their way (in their language and completely separate from the rest of the system. They just need to follow basic rules if they want to make it all working together. There is a minimal chance of affecting the rest of the system by unstable microservice.
+Overall it means for contributing developers an advantage because they do not need to build an additional part of a sophisticated program that is ruled by another developer who sets the rules for coding and sometimes forgets to mention some :). They can develop their code their way (in their language and utterly separate from the rest of the system. They need to follow only basic rules if they want to make it all working together. There is a minimal chance of affecting the rest of the system by unstable microservice.
 
 == Scheme ==
 [[https://github.com/jveber/mq_system/blob/master/mq_system_diagram.png]]
 
 == Basic Design ==
-Standard widely used server - MQTT broker, handles the basic functionality of the solution. Technically it is possible to choose the broker you want (it is only a change in one basic part of the system) but I implemented bindings for Mosquitto. Of course, a non-working MQTT broker is a big problem (it is SPoF), because inter-module communication is vital and without it, most of the modules are not able to fulfill its purpose. However, there is a way to add additional/another microservice intercommunication - additional broker and use two of them. 
+Standard widely used server - MQTT broker handles the basic functionality of the solution. Technically it is possible to choose the broker you want (it is only a change in one basic part of the system), but I implemented bindings for Mosquitto. Of course, a non-working MQTT broker is a big problem (it is SPF) because inter-module communication is vital, and without it, most of the modules are not able to fulfill its purpose. However, there is a way to change microservice intercommunication (add a broker, use two of them, etc.). 
 
-The rest of the MQ System is expandable. Of course, each crashed part means problem, because you lack its functionality, but the rest of the system works - there are no hard dependencies thus crashed driver means you cannot work with devices of that module, but you may use other devices (functionalities) without a problem.
+The rest of the MQ System is expandable. Of course, each crashed part means a problem because you lack its functionality. Still, the rest of the system works - there are no hard dependencies; thus, crashed driver means you cannot work with devices of that module, but you may use another device (functionalities) without a problem.
 
 Existing parts (most of the basic) in this repository are tested over a few years thus should provide some stability for the base of the system.
 == Target audience ==
 MQ System is not for everyone. 
 
-Firstly, if you are using the only type of sensors, for example, Z-Wave, you should use some specialized system for this kind of sensors and you do not need something like MQ System. MQ System is for people who got more sensor systems and they need to make them all work together.
+Firstly, if you are using the only type of sensors, for example, Z-Wave, you should use some specialized system for this kind of sensors, and you do not need something like MQ System. MQ System is for people who got more sensor systems, and they need to make them all work together.
 
-It is highly configurable but the overall complexity makes the system hard to install and configure (especially on unsupported platforms). As I mentioned above it is not one program to execute and see everything working. You need to configure and run multiple programs and make them all working together.
+It is highly configurable, but the overall complexity makes the system hard to install and configure (especially on unsupported platforms). As I mentioned above, it is not one program to execute and see everything working. You need to configure and run multiple programs and make them all working together.
 
-Therefore, the target audience is not (yet) BFU that install some software and just see everything working or click something in the graphic interface to see everything working... 
+Therefore, the target audience is not (yet) BFU that install some software and see everything working or click something in the graphic interface to see everything working... 
 
-Right now, it is ready for skilled Unix/Linux user who knows at least how to write something into configuration files and who is willing to spend some time resolving issues: looking into wiki here, into system documentation and maybe even looking into code sometimes.
+Right now, it is ready for skilled Unix/Linux user who knows at least how to write something into configuration files and who is willing to spend some time resolving issues. He is willing to look into wiki here, into system documentation and maybe even looking into code sometimes.
 ----
 
 == Build it! ==
