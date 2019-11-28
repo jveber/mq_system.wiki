@@ -1,21 +1,23 @@
 = Build =
-In order to build MQ_System, you will need some SW tools.
+To build MQ_System, you will need some SW tools.
 == CMAKE ==
-Well as the system is build using CMake you will need to install and use it. I recommend to create an additional directory for example 'build' and run ''cmake ..'' inside it.
-CMake build/install script is quite sophisticated so it is able to detect necessary parts, configure & build everything possible and provides installation instructions to install compiled parts into the OS. Later you just need to enable them in the init system. 
+Well, as the system is build using CMake, you will need to install and use it. I recommend to create an additional directory, for example, 'build' and run ''cmake ..'' inside it.
+CMake build/install script is quite sophisticated, so it can detect necessary parts, configure & build everything possible and provides installation instructions to install compiled parts into the OS. Later you need to enable them in the init system.
+It also supports the uninstall procedure that removes the installed and also generated parts of MQ_System.
+The web application is not managed by the build system (it does not need to be built). The build system, however, does not manage its installation.
 == OpenZWave ==
-If you wish to build also an OpenZWave module the compilation supports it. You need to download your own copy of the OpenZwave library from [http://openzwave.com/downloads/] or snapshot from [https://github.com/OpenZWave/open-zwave] and build+install it separately in (project root)/open-zwave directory. It must be installed also because the daemon expects configuration files in default installation paths. Yet with some modification, you might be able to avoid it. Also, CMake is able to find the OpenZWave header and binary library file in  (project root)/open-zwave.
+If you wish to build also an OpenZWave module, the compilation supports it. You need to download your copy of the OpenZwave library from [http://openzwave.com/downloads/] or snapshot from [https://github.com/OpenZWave/open-zwave] and build+install it separately in (project root)/open-zwave directory. It must also be installed because the daemon expects configuration files in default installation paths. Yet with some modification, you might be able to avoid it. Also, CMake can find the OpenZWave header and binary library file in  (project root)/open-zwave.
 
 Version 1.4.x and 1.6.x is supported.
 
-== Development Library ==
-It is necessary to have development packages of [https://github.com/json-c/json-c json-c]; [https://github.com/hyperrealm/libconfig libconfig++]; [https://github.com/eclipse/mosquitto mosquitto]; [https://sqlite.org/ sqlite3]. Well, SQLite might not be necessary for the future but right now, it is the only database supported by MQ System so it is required.
+== Development Libraries ==
+It is necessary to have development packages of [https://github.com/json-c/json-c json-c]; [https://github.com/hyperrealm/libconfig libconfig++]; [https://github.com/eclipse/mosquitto mosquitto]; [https://sqlite.org/ sqlite3]. Well, SQLite might not be necessary in the future, but right now, it is the only database supported by MQ System, so it is required.
 
-It is recommended to have also [https://github.com/joan2937/pigpio pigpio]; [https://www.freedesktop.org/software/systemd/man/libudev.html udev (or alternative)]. It is often able to work without them but some modules (or functionality) might be omitted without them.
+It is recommended to have also [https://github.com/joan2937/pigpio pigpio]; [https://www.freedesktop.org/software/systemd/man/libudev.html udev (or alternative)]. It is often able to work without them, but some modules (or functionality) might be omitted without them.
 
-Right now, there are additional libraries "branded" with MQ_System, which are "external" parts. Such libraries may also be replaced by system libraries but I decided to brand them with the system for now [https://www.lua.org/ lua], [http://www.openzwave.com/home/ OpenZWave], [https://github.com/gabime/spdlog spdlog] (header-only library), slightly changed [https://os.mbed.com/teams/Maxim-Integrated/code/MaximInterface/ MaximInterface].
+Right now, there are additional libraries "branded" with MQ_System, which are "external" parts. Such libraries may also be replaced by system libraries, but I decided to brand them with the system for now [https://www.lua.org/ lua], [http://www.openzwave.com/home/ OpenZWave], [https://github.com/gabime/spdlog spdlog] (header-only library), slightly changed [https://os.mbed.com/teams/Maxim-Integrated/code/MaximInterface/ MaximInterface].
 
 = Installation =
-cmake install
-
-cmake uninstall (should remove all installed/created files from OS)
+make install
+make uninstall (should remove all installed/created files from OS)
+Web application - copy the directory (/webapp) to selected web directory (with access for the web server eg. /var/www/) and configure the web server to use www subdirectory as the web root.
