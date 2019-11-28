@@ -3,7 +3,9 @@ To build MQ_System, you will need some SW tools.
 == CMAKE ==
 Well, as the system is build using CMake, you will need to install and use it. I recommend to create an additional directory, for example, 'build' and run ''cmake ..'' inside it.
 CMake build/install script is quite sophisticated, so it can detect necessary parts, configure & build everything possible and provides installation instructions to install compiled parts into the OS. Later you need to enable them in the init system.
+
 It also supports the uninstall procedure that removes the installed and also generated parts of MQ_System.
+
 The web application is not managed by the build system (it does not need to be built). The build system, however, does not manage its installation.
 == OpenZWave ==
 If you wish to build also an OpenZWave module, the compilation supports it. You need to download your copy of the OpenZwave library from [http://openzwave.com/downloads/] or snapshot from [https://github.com/OpenZWave/open-zwave] and build+install it separately in (project root)/open-zwave directory. It must also be installed because the daemon expects configuration files in default installation paths. Yet with some modification, you might be able to avoid it. Also, CMake can find the OpenZWave header and binary library file in  (project root)/open-zwave.
@@ -19,5 +21,7 @@ Right now, there are additional libraries "branded" with MQ_System, which are "e
 
 = Installation =
 make install
+
 make uninstall (should remove all installed/created files from OS)
-Web application - copy the directory (/webapp) to selected web directory (with access for the web server eg. /var/www/) and configure the web server to use www subdirectory as the web root.
+
+Web application - copy the directory (webapp) to selected web directory (with access for the webserver eg. /var/www/) and configure the webserver to use www subdirectory as the web-root.
